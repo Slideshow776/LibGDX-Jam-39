@@ -45,6 +45,12 @@ public abstract class BaseGame extends Game implements AssetErrorListener {
      */
     public static final boolean DEBUG = false;
 
+    // Box2D
+    public static final short BOX2D_ALL = -1;
+    public static final short BOX2D_NONE = 0;
+    public static final short BOX2D_ONE = 2;
+    public static final short BOX2D_TWO = 4;
+
 
     public BaseGame() {
         game = this;

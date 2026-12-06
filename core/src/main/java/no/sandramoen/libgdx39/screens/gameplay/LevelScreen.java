@@ -12,15 +12,12 @@ import no.sandramoen.libgdx39.utils.BaseScreen;
 
 public class LevelScreen extends BaseScreen {
 
-    private boolean is_show_started = false;
-
     private BaseActor overlay;
 
     private BaseProgressBar score_bar;
 
 
-    public LevelScreen() {
-    }
+    public LevelScreen() {}
 
 
     @Override
@@ -28,12 +25,12 @@ public class LevelScreen extends BaseScreen {
         // audio
 
         // actors
-        overlay = new Background("whitePixel", uiStage);
+        /*overlay = new Background("whitePixel", uiStage);
         overlay.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         overlay.setColor(Color.BLACK);
-        overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));
+        overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));*/
 
-        //_start_game_over_show();
+        Ball ball = new Ball(2f, 2f, mainStage, world);
 
         // gui
         initialize_gui();
@@ -48,6 +45,10 @@ public class LevelScreen extends BaseScreen {
     public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.Q) {
             Gdx.app.exit();
+        } else if (keycode == Input.Keys.F1) {
+            toggleWorldDebug();
+        } else if (keycode == Input.Keys.F2) {
+            toggleDebug(uiStage);
         }
         return super.keyDown(keycode);
     }
