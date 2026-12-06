@@ -1,5 +1,6 @@
 package no.sandramoen.libgdx39.actors;
 
+import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -43,8 +44,24 @@ public class TilemapActor extends Actor {
 
                 MapProperties props = obj.getProperties();
 
-                if (props.containsKey("name") && props.get("name").equals(propertyName))
+                if (propertyName.equals(props.get("name")))
                     list.add(obj);
+            }
+        }
+        return list;
+    }
+    public ArrayList<PolygonMapObject> getPolygonList(String propertyName) {
+        ArrayList<PolygonMapObject> list = new ArrayList<>();
+
+        for (MapLayer layer : tiledMap.getLayers()) {
+            for (MapObject obj : layer.getObjects()) {
+                if (!(obj instanceof PolygonMapObject))
+                    continue;
+
+                MapProperties props = obj.getProperties();
+
+                if (propertyName.equals(props.get("name")))
+                    list.add((PolygonMapObject)obj);
             }
         }
         return list;
@@ -67,7 +84,7 @@ public class TilemapActor extends Actor {
                 TiledMapTile t = tmtmo.getTile();
                 MapProperties defaultProps = t.getProperties();
 
-                if (defaultProps.containsKey("name") && defaultProps.get("name").equals(propertyName))
+                if (propertyName.equals(defaultProps.get("name")))
                     list.add(obj);
 
                 // get list of default property keys
@@ -78,9 +95,7 @@ public class TilemapActor extends Actor {
                     String key = propertyKeys.next();
 
                     // check if value already exists; if not, create property with default value
-                    if (props.containsKey(key))
-                        continue;
-                    else {
+                    if (!props.containsKey(key)) {
                         Object value = defaultProps.get(key);
                         props.put(key, value);
                     }
