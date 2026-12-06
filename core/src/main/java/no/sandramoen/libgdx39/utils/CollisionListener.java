@@ -1,55 +1,57 @@
 package no.sandramoen.libgdx39.utils;
 
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Contact;
 import com.badlogic.gdx.physics.box2d.ContactImpulse;
 import com.badlogic.gdx.physics.box2d.ContactListener;
 import com.badlogic.gdx.physics.box2d.Manifold;
 
-import java.util.Objects;
-
+import no.sandramoen.libgdx39.actors.Ball;
 
 public class CollisionListener implements ContactListener {
+
+
     @Override
     public void beginContact(Contact contact) {
         String entityA = contact.getFixtureA().getUserData().toString();
         String entityB = contact.getFixtureB().getUserData().toString();
 
-        checkFartCollidesWithSensor(contact, entityA, entityB);
-        checkFartsColliding(contact, entityA, entityB);
+        checkCollidesWithSensor(contact, entityA, entityB);
+        //checkFartsColliding(contact, entityA, entityB);
     }
+
 
     @Override
     public void endContact(Contact contact) {
-        String entityA = contact.getFixtureA().getUserData().toString();
+        /*String entityA = contact.getFixtureA().getUserData().toString();
         String entityB = contact.getFixtureB().getUserData().toString();
-        /*if (entityA == "fart" && entityB == "loseSensor") {
-            Fart fart = (Fart) contact.getFixtureA().getBody().getUserData();
-            fart.isSensor = false;
-        } else if (entityA == "loseSensor" && entityB == "fart") {
-            Fart fart = (Fart) contact.getFixtureB().getBody().getUserData();
-            fart.isSensor = false;
+        if (entityA == "ball" && entityB == "lose_sensor") {
+            Ball ball = (Ball) contact.getFixtureA().getBody().getUserData();
+            ball.is_lost = false;
+        } else if (entityA == "lose_sensor" && entityB == "ball") {
+            Ball ball = (Ball) contact.getFixtureB().getBody().getUserData();
+            ball.is_lost = false;
         }*/
     }
 
-    @Override
-    public void preSolve(Contact contact, Manifold oldManifold) {
-
-    }
 
     @Override
-    public void postSolve(Contact contact, ContactImpulse impulse) {
+    public void preSolve(Contact contact, Manifold oldManifold) {}
+
+
+    @Override
+    public void postSolve(Contact contact, ContactImpulse impulse) {}
+
+
+    private void checkCollidesWithSensor(Contact contact, String entityA, String entityB) {
+        if (entityA == "ball" && entityB == "lose_sensor") {
+            Ball ball = (Ball) contact.getFixtureA().getBody().getUserData();
+            ball.is_lost = true;
+        } else if (entityA == "lose_sensor" && entityB == "ball") {
+            Ball ball = (Ball) contact.getFixtureB().getBody().getUserData();
+            ball.is_lost = true;
+        }
     }
 
-    private void checkFartCollidesWithSensor(Contact contact, String entityA, String entityB) {
-        /*if (entityA == "fart" && entityB == "loseSensor") {
-            Fart fart = (Fart) contact.getFixtureA().getBody().getUserData();
-            fart.isSensor = true;
-        } else if (entityA == "loseSensor" && entityB == "fart") {
-            Fart fart = (Fart) contact.getFixtureB().getBody().getUserData();
-            fart.isSensor = true;
-        }*/
-    }
 
     private void checkFartsColliding(Contact contact, String entityA, String entityB) {
         /*if (!Objects.equals(entityA, "fart") || !Objects.equals(entityB, "fart"))

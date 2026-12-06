@@ -51,7 +51,12 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public void update(float delta) {
-        //ball.setPosition(new Vector2(4.5f, 5f));
+        ball.setPosition(new Vector2(4.5f, 5f));
+
+        // check ball lost
+        if (ball.is_lost) {
+            BaseGame.setActiveScreen(new LevelScreen());
+        }
     }
 
 
@@ -100,13 +105,14 @@ public class LevelScreen extends BaseScreen {
             float height = mapProperties.get("height", Float.class) * BaseGame.UNIT_SCALE;
             String actualPropertyName = mapProperties.get("name", String.class);
 
-            if (actualPropertyName.equals("impassable")) {
+            if (actualPropertyName.equals("wall")) {
                 new Wall(x, y, width, height, mainStage, world);
+            }
+             else if (actualPropertyName.equals("lose_sensor")) {
+                new LoseSensor(x, y, width, height, mainStage, world);
             }/* else if (actualPropertyName.equals("bottom")) {
                 ImpassableTerrain impassable = new ImpassableTerrain(x, y, width, height, mainStage, engine, world, "b");
                 impassables.add(impassable);
-            } else if (actualPropertyName.equals("loseSensor")) {
-                BaseGame.loseSensor = new LoseSensor(x, y, width, height, mainStage, engine, world);
             }*/
         }
     }

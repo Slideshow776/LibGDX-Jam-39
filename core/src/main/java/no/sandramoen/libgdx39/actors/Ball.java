@@ -14,6 +14,7 @@ import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
 public class Ball extends BaseActor {
+    public boolean is_lost;
     public Body body;
 
 
@@ -77,6 +78,7 @@ public class Ball extends BaseActor {
 
         return body;
     }
+
 
     private final Vector2 bodyOffset = new Vector2(0f, 0f);
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="48">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="50">
  <tileset firstgid="1" name="Assets" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="assets.png" width="256" height="256"/>
   <tile id="0">
@@ -38,12 +38,25 @@
   </data>
  </layer>
  <objectgroup id="2" name="actors">
-  <object id="22" gid="9" x="-7" y="160" width="16" height="160"/>
-  <object id="23" gid="9" x="0" y="167" width="144" height="16"/>
-  <object id="25" gid="9" x="135.667" y="160" width="16" height="159.667"/>
-  <object id="36" gid="9" x="0" y="9" width="144" height="16"/>
-  <object id="41" name="balls" x="64" y="112">
-   <point/>
+  <object id="22" gid="9" x="-7" y="160" width="16" height="160">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="25" gid="9" x="135.667" y="160" width="16" height="159.667">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="36" gid="9" x="0" y="9" width="144" height="16">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="49" gid="9" x="0" y="204" width="144" height="53">
+   <properties>
+    <property name="name" value="lose_sensor"/>
+   </properties>
   </object>
  </objectgroup>
 </map>
