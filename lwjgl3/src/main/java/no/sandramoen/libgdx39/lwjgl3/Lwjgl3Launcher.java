@@ -46,7 +46,7 @@ public class Lwjgl3Launcher {
             configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
         } else {
             //setWindowedMode(.6f, configuration);
-            configuration.setWindowedMode(1280, 720);
+            configuration.setWindowedMode(916, 1024);
         }
         return configuration;
     }
