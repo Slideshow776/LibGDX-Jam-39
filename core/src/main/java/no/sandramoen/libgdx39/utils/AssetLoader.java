@@ -9,6 +9,8 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.textra.FWSkin;
@@ -17,6 +19,7 @@ import com.github.tommyettinger.textra.Font;
 import com.github.tommyettinger.textra.Styles;
 
 public class AssetLoader implements AssetErrorListener {
+
 
     public static TextureAtlas textureAtlas;
     public static FWSkin mySkin;
@@ -30,6 +33,8 @@ public class AssetLoader implements AssetErrorListener {
 
     public static Array<Music> music;
     public static Music beethoven_ode_to_joy_music;
+
+    public static TiledMap level0;
 
 
     static {
@@ -45,6 +50,7 @@ public class AssetLoader implements AssetErrorListener {
         Gdx.app.log(AssetLoader.class.getSimpleName(), "Asset manager took " + (System.currentTimeMillis() - time) + " ms to load all game assets.");
     }
 
+
     @Override
     public void error(AssetDescriptor asset, Throwable throwable) {
         Gdx.app.error(AssetLoader.class.getSimpleName(), "Could not load asset: " + asset.fileName, throwable);
@@ -57,6 +63,7 @@ public class AssetLoader implements AssetErrorListener {
                 AssetLoader.mySkin.get(fontName, Font.class)
             ), Color.WHITE);
     }
+
 
     private static void loadAssets() {
         // images
@@ -82,12 +89,13 @@ public class AssetLoader implements AssetErrorListener {
         // fonts
 
         // tiled maps
-        //BaseGame.assetManager.setLoader(TiledMap.class, new TmxMapLoader(new InternalFileHandleResolver()));
-        //BaseGame.assetManager.load("maps/test.tmx", TiledMap.class);
+        BaseGame.assetManager.setLoader(TiledMap.class, new TmxMapLoader(new InternalFileHandleResolver()));
+        BaseGame.assetManager.load("maps/level0.tmx", TiledMap.class);
 
         // other
         // BaseGame.assetManager.load(AssetDescriptor("other/jentenavn.csv", Text::class.java, TextLoader.TextParameter()))
     }
+
 
     private static void assignAssets() {
         // images
@@ -113,31 +121,14 @@ public class AssetLoader implements AssetErrorListener {
         mySkin = new FWSkin(Gdx.files.internal("skins/mySkin/mySkin.json"));
 
         // fonts
-        loadFonts();
-
-        // tiled maps
-        //loadTiledMap();
-
-        // other
-    }
-
-    private static void loadFonts() {
         float scale = Gdx.graphics.getWidth() * .05f; // magic number ensures scale ~= 1, based on screen width
         scale *= 1.01f; // make x percent bigger, bigger = more fuzzy
 
         mySkin.get("Play-Bold20white", Font.class).scale(scale);
         mySkin.get("Play-Bold40white", Font.class).scale(scale);
         mySkin.get("Play-Bold59white", Font.class).scale(scale);
-    }
 
-    private static void loadTiledMap() {
-        /*testMap = BaseGame.assetManager.get("maps/test.tmx", TiledMap.class);
-        level1 = BaseGame.assetManager.get("maps/level1.tmx", TiledMap.class);
-        level2 = BaseGame.assetManager.get("maps/level2.tmx", TiledMap.class);
-
-        maps = new Array();
-        maps.add(testMap);
-        maps.add(level1);
-        maps.add(level2);*/
+        // tiled maps
+        level0 = BaseGame.assetManager.get("maps/level0.tmx", TiledMap.class);
     }
 }

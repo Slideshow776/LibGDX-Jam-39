@@ -15,13 +15,10 @@ import no.sandramoen.libgdx39.utils.BaseGame;
 
 public class Ball extends BaseActor {
     public Body body;
-    private Vector2 tempPosition;
 
 
     public Ball(float x, float y, Stage stage, World world) {
         super(x, y, stage);
-
-        tempPosition = new Vector2(x, y);
 
         loadImage("particle");
         float diameter = 0.25f;
@@ -48,7 +45,6 @@ public class Ball extends BaseActor {
 
 
     public void setPosition(Vector2 vector2) {
-        tempPosition = vector2;
         body.setTransform(vector2, 0f);
         body.setLinearVelocity(0, 0);
     }

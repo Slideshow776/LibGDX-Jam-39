@@ -23,7 +23,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class BaseActor extends Group {
 
-    protected Rectangle worldBounds;
+    protected static Rectangle worldBounds;
     private static int ID_COUNTER = 0;
 
     public Animation<TextureRegion> animation;
@@ -481,7 +481,7 @@ public class BaseActor extends Group {
             setY(worldBounds.height - getHeight());
     }
 
-    public void setWorldBounds(float width, float height) {
+    public static void setWorldBounds(float width, float height) {
         worldBounds = new Rectangle(0, 0, width, height);
     }
 
