@@ -1,6 +1,7 @@
 package no.sandramoen.libgdx39;
 
 
+import no.sandramoen.libgdx39.screens.gameplay.LevelScreen;
 import no.sandramoen.libgdx39.screens.shell.MenuScreen;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
@@ -14,6 +15,6 @@ public class MyGdxGame extends BaseGame {
         //setActiveScreen(new MenuScreen());
 
         //setActiveScreen(new LevelSelectScreen());
-        setActiveScreen(new MenuScreen());
+        setActiveScreen(new LevelScreen());
     }
 }

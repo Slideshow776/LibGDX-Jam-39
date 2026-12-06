@@ -1,5 +1,6 @@
 package no.sandramoen.libgdx39.actors;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
@@ -13,21 +14,51 @@ import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
 public class Ball extends BaseActor {
+    public Body body;
+    private Vector2 tempPosition;
+
+
     public Ball(float x, float y, Stage stage, World world) {
         super(x, y, stage);
 
+        tempPosition = new Vector2(x, y);
+
         loadImage("particle");
-        setSize(1f, 1f);
+        float diameter = 0.25f;
+        setSize(diameter, diameter);
         setOrigin(Align.center);
 
-        createBody(world);
+        body = createBody(world);
     }
+
+
+    @Override
+    public void act(float delta) {
+        super.act(delta);
+
+        // Get Box2D body position (center of the circle)
+        Vector2 position = body.getPosition();
+
+        // Update actor position (bottom-left corner)
+        setPosition(
+            position.x - getWidth() / 2,
+            position.y - getHeight() / 2
+        );
+    }
+
+
+    public void setPosition(Vector2 vector2) {
+        tempPosition = vector2;
+        body.setTransform(vector2, 0f);
+        body.setLinearVelocity(0, 0);
+    }
+
 
     private Body createBody(World world) {
         BodyDef bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.DynamicBody;
-        bodyDef.position.x = (getX() + getWidth() / 2);
-        bodyDef.position.y = (getY() + getHeight() / 2);
+        bodyDef.position.x = (getX() + getWidth() / 2) + bodyOffset.x;
+        bodyDef.position.y = (getY() + getHeight() / 2) + bodyOffset.y;
 
         Body body = world.createBody(bodyDef);
         body.setUserData(this);
@@ -45,9 +76,11 @@ public class Ball extends BaseActor {
         fixtureDef.filter.maskBits = BaseGame.BOX2D_ALL;
 
         Fixture fixture = body.createFixture(fixtureDef);
-        fixture.setUserData("fart");
+        fixture.setUserData("ball");
         circle.dispose();
 
         return body;
     }
+
+    private final Vector2 bodyOffset = new Vector2(0f, 0f);
 }

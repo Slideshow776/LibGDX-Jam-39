@@ -34,8 +34,8 @@ public abstract class BaseGame extends Game implements AssetErrorListener {
     public static float musicVolume = 0.75f;
     public static float vibrationStrength = 1f;
     public static final float UNIT_SCALE = 1 / 16f;
-    public static final float WORLD_WIDTH = 16f;
-    public static final float WORLD_HEIGHT = 9f;
+    public static final float WORLD_WIDTH = 9f;
+    public static final float WORLD_HEIGHT = 10f;
     public static final float MOVEMENT_THRESHOLD = 0.4f;
     public static final boolean DISABLE_RANDOM = false; // Should be true only when testing the fully-fixed state.
     public static float unitScale = 1f;

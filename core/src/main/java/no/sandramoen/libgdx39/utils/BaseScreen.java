@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
+import box2dLight.Light;
 import box2dLight.RayHandler;
 
 
@@ -37,7 +38,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
 
     public BaseScreen() {
         batch = new CpuSpriteBatch(4000);
-        mainStage = new Stage(new ExtendViewport(no.sandramoen.libgdx39.utils.BaseGame.WORLD_WIDTH - 1f, no.sandramoen.libgdx39.utils.BaseGame.WORLD_HEIGHT - 1f)
+        mainStage = new Stage(new ExtendViewport(BaseGame.WORLD_WIDTH - 1f, BaseGame.WORLD_HEIGHT - 1f)
             , batch
         );
         mainStage.getCamera().position.add(0.5f, 0.5f, 0f);
@@ -60,8 +61,19 @@ public abstract class BaseScreen implements Screen, InputProcessor {
         rayHandler = new RayHandler(world);
         rayHandler.setCulling(true);
 
+        Light.setGlobalContactFilter(
+            BaseGame.BOX2D_ALL,
+            BaseGame.BOX2D_ALL,
+            BaseGame.BOX2D_ALL
+        );
+        float amount = 0.05f;
+        rayHandler.setAmbientLight(amount, amount, amount, 1f);
+        rayHandler.setBlurNum(1);
+        rayHandler.setShadows(true);
+
         initialize();
     }
+
 
     public abstract void initialize();
 
@@ -78,7 +90,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
             update(delta * dtModifier);
         }
 
-        ScreenUtils.clear(1f, 1f, 1f, 1f);
+        ScreenUtils.clear(0.1f, 0.4f, 0.4f, 1f);
 
         mainStage.getViewport().apply();
         mainStage.draw();

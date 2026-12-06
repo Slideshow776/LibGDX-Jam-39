@@ -2,6 +2,7 @@ package no.sandramoen.libgdx39.screens.gameplay;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
@@ -13,6 +14,7 @@ import no.sandramoen.libgdx39.utils.BaseScreen;
 public class LevelScreen extends BaseScreen {
 
     private BaseActor overlay;
+    private Ball ball;
 
     private BaseProgressBar score_bar;
 
@@ -30,7 +32,7 @@ public class LevelScreen extends BaseScreen {
         overlay.setColor(Color.BLACK);
         overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));*/
 
-        Ball ball = new Ball(2f, 2f, mainStage, world);
+        ball = new Ball(4.5f, 5f, mainStage, world);
 
         // gui
         initialize_gui();
@@ -39,17 +41,22 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public void update(float delta) {
+        //ball.setPosition(new Vector2(4.5f, 5f));
     }
+
 
     @Override
     public boolean keyDown(int keycode) {
-        if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.Q) {
+        if (keycode == Keys.ESCAPE || keycode == Keys.Q) {
             Gdx.app.exit();
-        } else if (keycode == Input.Keys.F1) {
+        } else if (keycode == Keys.F1) {
             toggleWorldDebug();
-        } else if (keycode == Input.Keys.F2) {
+            System.out.println("toggleWorldDebug()");
+        } else if (keycode == Keys.F2) {
             toggleDebug(uiStage);
+            System.out.println("toggleDebug(uiStage)");
         }
+
         return super.keyDown(keycode);
     }
 
