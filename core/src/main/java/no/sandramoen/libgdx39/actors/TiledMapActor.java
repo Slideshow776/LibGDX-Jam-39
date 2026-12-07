@@ -98,7 +98,7 @@ public class TiledMapActor extends Actor {
                     TiledMapTile t = tmtmo.getTile();
                     MapProperties defaultProps = t.getProperties();
 
-                    if (propertyName.equals(props.get("name")))
+                    if (propertyName.equals(defaultProps.get("name")))
                         list.add(obj);
 
                     // get list of default property keys
