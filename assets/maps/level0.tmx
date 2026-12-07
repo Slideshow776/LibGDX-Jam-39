@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="57">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="59">
  <tileset firstgid="1" name="Assets" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="assets.png" width="256" height="256"/>
   <tile id="0">
@@ -63,5 +63,15 @@
   </object>
   <object id="54" gid="1" x="33" y="140" width="16" height="4.23211"/>
   <object id="56" gid="2" x="76" y="140" width="16.2741" height="4"/>
+  <object id="57" gid="9" x="3" y="135" width="45" height="4" rotation="10">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="58" gid="9" x="94" y="136" width="45" height="4" rotation="-10">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>

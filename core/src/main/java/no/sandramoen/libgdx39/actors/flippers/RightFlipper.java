@@ -1,4 +1,4 @@
-package no.sandramoen.libgdx39.actors;
+package no.sandramoen.libgdx39.actors.flippers;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
@@ -17,7 +17,7 @@ import com.badlogic.gdx.utils.Align;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
-public class LeftFlipper extends BaseActor {
+public class RightFlipper extends BaseActor {
     public Body body;
 
     private RevoluteJoint joint;
@@ -27,18 +27,18 @@ public class LeftFlipper extends BaseActor {
     private float torque = 100_000f;
 
 
-    public LeftFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
+    public RightFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
         super(x, y, stage);
 
         // actor
         loadImage("whitePixel");
         setSize(width, height);
-        setOrigin(Align.left);
-        setRotation(rotation);
+        setOrigin(Align.right);
+        setRotation(-rotation);
         setColor(Color.PINK);
 
         // rotation
-        restingAngle = -rotation * MathUtils.degreesToRadians;
+        restingAngle = rotation * MathUtils.degreesToRadians;
         activatedAngle = restingAngle + 45 * MathUtils.degreesToRadians;
 
         // bodies
@@ -55,7 +55,7 @@ public class LeftFlipper extends BaseActor {
         super.act(delta);
 
         setPosition(
-            body.getPosition().x,
+            body.getPosition().x - getWidth(),
             body.getPosition().y - getHeight() / 2
         );
 
@@ -64,12 +64,12 @@ public class LeftFlipper extends BaseActor {
 
 
     public void activate() { // flips the flipper
-        joint.setMotorSpeed(speed);
+        joint.setMotorSpeed(-speed);
     }
 
 
     public void deactivate() { // return flipper to resting position
-        joint.setMotorSpeed(-speed);
+        joint.setMotorSpeed(speed);
     }
 
 
@@ -95,7 +95,7 @@ public class LeftFlipper extends BaseActor {
         rectangle.setAsBox(
             getWidth() / 2,
             getHeight() / 2,
-            new Vector2(getWidth() / 2, 0),
+            new Vector2(-getWidth() / 2, 0),
             0
         );
 
@@ -132,8 +132,8 @@ public class LeftFlipper extends BaseActor {
 
         jointDef.referenceAngle = 0f;
         jointDef.enableLimit = true;
-        jointDef.lowerAngle = -45f * MathUtils.degreesToRadians;
-        jointDef.upperAngle = 0f;
+        jointDef.lowerAngle = 0f;
+        jointDef.upperAngle = 45 * MathUtils.degreesToRadians;
 
         jointDef.enableMotor = true;
         jointDef.motorSpeed = 0f;

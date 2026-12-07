@@ -9,6 +9,8 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import no.sandramoen.libgdx39.actors.*;
+import no.sandramoen.libgdx39.actors.flippers.LeftFlipper;
+import no.sandramoen.libgdx39.actors.flippers.RightFlipper;
 import no.sandramoen.libgdx39.gui.BaseProgressBar;
 import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
@@ -152,7 +154,7 @@ public class LevelScreen extends BaseScreen {
             String actualPropertyName = mapProperties.get("name", String.class);
 
             if (actualPropertyName.equals("wall")) {
-                new Wall(x, y, width, height, mainStage, world);
+                new Wall(x, y, width, height, rotation, mainStage, world);
             } else if (actualPropertyName.equals("lose_sensor")) {
                 new LoseSensor(x, y, width, height, mainStage, world);
             } else if (actualPropertyName.equals("left_flipper")) {
