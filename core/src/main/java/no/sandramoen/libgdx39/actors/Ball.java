@@ -8,6 +8,7 @@ import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Align;
 
 import no.sandramoen.libgdx39.utils.BaseActor;
@@ -15,18 +16,23 @@ import no.sandramoen.libgdx39.utils.BaseGame;
 
 public class Ball extends BaseActor {
     public boolean is_lost;
+    public boolean is_collidable;
     public Body body;
+    public float diameter = 0.25f;
 
 
     public Ball(float x, float y, Stage stage, World world) {
         super(x, y, stage);
 
         loadImage("particle");
-        float diameter = 0.25f;
         setSize(diameter, diameter);
         setOrigin(Align.center);
 
         body = createBody(world);
+        addAction(Actions.sequence(
+            Actions.delay(1f),
+            Actions.run(() -> is_collidable = true)
+        ));
     }
 
 
@@ -66,10 +72,10 @@ public class Ball extends BaseActor {
         FixtureDef fixtureDef = new FixtureDef();
         fixtureDef.shape = circle;
         fixtureDef.density = 1f;
-        fixtureDef.restitution = .175f;
-        fixtureDef.friction = .025f;
+        fixtureDef.restitution = 0.6f;
+        fixtureDef.friction = 0.0f;
 
-        fixtureDef.filter.categoryBits = BaseGame.BOX2D_ONE;
+        fixtureDef.filter.categoryBits = BaseGame.BOX2D_BALL;
         fixtureDef.filter.maskBits = BaseGame.BOX2D_ALL;
 
         Fixture fixture = body.createFixture(fixtureDef);

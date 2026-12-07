@@ -45,10 +45,12 @@ public class CollisionListener implements ContactListener {
     private void checkCollidesWithSensor(Contact contact, String entityA, String entityB) {
         if (entityA == "ball" && entityB == "lose_sensor") {
             Ball ball = (Ball) contact.getFixtureA().getBody().getUserData();
-            ball.is_lost = true;
+            if (ball.is_collidable)
+                ball.is_lost = true;
         } else if (entityA == "lose_sensor" && entityB == "ball") {
             Ball ball = (Ball) contact.getFixtureB().getBody().getUserData();
-            ball.is_lost = true;
+            if (ball.is_collidable)
+                ball.is_lost = true;
         }
     }
 

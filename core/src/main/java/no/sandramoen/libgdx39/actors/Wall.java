@@ -48,7 +48,7 @@ public class Wall extends BaseActor {
         fixtureDef.density = 1f;
         fixtureDef.restitution = 0.1f;
 
-        fixtureDef.filter.categoryBits = BaseGame.BOX2D_TWO;
+        fixtureDef.filter.categoryBits = BaseGame.BOX2D_ALL;
         fixtureDef.filter.maskBits = BaseGame.BOX2D_ALL;
 
         Fixture fixture = body.createFixture(fixtureDef);

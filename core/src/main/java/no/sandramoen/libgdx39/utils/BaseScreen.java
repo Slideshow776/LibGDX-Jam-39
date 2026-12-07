@@ -21,6 +21,9 @@ import box2dLight.RayHandler;
 
 
 public abstract class BaseScreen implements Screen, InputProcessor {
+    private static final float TIME_STEP = 1f / 60f;
+    private float accumulator = 0f;
+
     protected Stage mainStage;
     protected Stage uiStage;
     protected Table uiTable;
@@ -98,7 +101,13 @@ public abstract class BaseScreen implements Screen, InputProcessor {
         if (isBox2d && !pause) {
             if (isBox2dDebug)
                 debugRenderer.render(world, mainStage.getCamera().combined);
-            world.step(delta * dtModifier, 6, 2);
+
+            accumulator += delta * dtModifier;
+            while(accumulator >= TIME_STEP) {
+                world.step(TIME_STEP, 6, 2);
+                accumulator -= TIME_STEP;
+            }
+
             rayHandler.setCombinedMatrix(mainStage.getCamera().combined, 0f, 0f, mainStage.getCamera().viewportWidth, mainStage.getCamera().viewportHeight);
             rayHandler.render();
         }

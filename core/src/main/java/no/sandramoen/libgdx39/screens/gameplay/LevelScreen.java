@@ -4,7 +4,9 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 import no.sandramoen.libgdx39.actors.*;
 import no.sandramoen.libgdx39.gui.BaseProgressBar;
@@ -19,6 +21,8 @@ public class LevelScreen extends BaseScreen {
 
     private BaseActor overlay;
     private Ball ball;
+    private Array<LeftFlipper> left_flippers;
+    private Array<RightFlipper> right_flippers;
 
     private BaseProgressBar score_bar;
 
@@ -40,18 +44,33 @@ public class LevelScreen extends BaseScreen {
         overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));*/
 
         // actors
-        initializeMapActors("impassable");
-        ball = new Ball(4.5f, 5f, mainStage, world);
-
+        left_flippers = new Array<LeftFlipper>();
+        right_flippers = new Array<RightFlipper>();
+        _initializeMapActors("wall");
+        _initializeMapActors("left_flipper");
+        _initializeMapActors("right_flipper");
+        ball = new Ball(4.5f - 0.25f / 2, 0f, mainStage, world);
+        ball.body.setLinearVelocity(MathUtils.random(-2f, 2f), 10f);
 
         // gui
-        initialize_gui();
+        _initialize_gui();
     }
 
 
     @Override
     public void update(float delta) {
-        ball.setPosition(new Vector2(4.5f, 5f));
+        // controls
+
+        /*if (Gdx.input.isKeyPressed(Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Keys.SPACE)) {
+            for (RightFlipper flipper : left_flippers)
+                flipper.activate();
+        }
+        if (Gdx.input.isKeyPressed(Keys.CONTROL_RIGHT) || Gdx.input.isKeyPressed(Keys.SPACE)) {
+            for (RightFlipper flipper : right_flippers)
+                flipper.activate();
+        }*/
+
+        //ball.setPosition(new Vector2(4.5f - ball.diameter / 2, 0f));
 
         // check ball lost
         if (ball.is_lost) {
@@ -75,7 +94,31 @@ public class LevelScreen extends BaseScreen {
             System.out.println("toggleDebug(uiStage)");
         }
 
+        if (keycode == Keys.CONTROL_LEFT || keycode == Keys.SPACE) {
+            for (LeftFlipper flipper : left_flippers)
+                flipper.activate();
+        }
+        if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.SPACE) {
+            for (RightFlipper flipper : right_flippers)
+                flipper.activate();
+        }
+
         return super.keyDown(keycode);
+    }
+
+
+    @Override
+    public boolean keyUp(int keycode) {
+        if (keycode == Keys.CONTROL_LEFT || keycode == Keys.SPACE) {
+            for (LeftFlipper flipper : left_flippers)
+                flipper.deactivate();
+        }
+        if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.SPACE) {
+            for (RightFlipper flipper : right_flippers)
+                flipper.deactivate();
+        }
+
+        return super.keyUp(keycode);
     }
 
 
@@ -83,13 +126,13 @@ public class LevelScreen extends BaseScreen {
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         Vector2 world_position = mainStage.screenToStageCoordinates(new Vector2(screenX, screenY));
 
-        overlay.setOpacity(0f);
+        //overlay.setOpacity(0f);
 
         return super.touchDown(screenX, screenY, pointer, button);
     }
 
 
-    private void initializeMapActors(String propertyName) {
+    private void _initializeMapActors(String propertyName) {
         String layerName = "actors";
 
         if (tilemap.getTileList(layerName, propertyName).size() <= 0) {
@@ -103,22 +146,25 @@ public class LevelScreen extends BaseScreen {
             float y = mapProperties.get("y", Float.class) * BaseGame.UNIT_SCALE;
             float width = mapProperties.get("width", Float.class) * BaseGame.UNIT_SCALE;
             float height = mapProperties.get("height", Float.class) * BaseGame.UNIT_SCALE;
+            float rotation = 0f;
+            if (mapProperties.get("rotation", Float.class) != null)
+                rotation = mapProperties.get("rotation", Float.class);
             String actualPropertyName = mapProperties.get("name", String.class);
 
             if (actualPropertyName.equals("wall")) {
                 new Wall(x, y, width, height, mainStage, world);
-            }
-             else if (actualPropertyName.equals("lose_sensor")) {
+            } else if (actualPropertyName.equals("lose_sensor")) {
                 new LoseSensor(x, y, width, height, mainStage, world);
-            }/* else if (actualPropertyName.equals("bottom")) {
-                ImpassableTerrain impassable = new ImpassableTerrain(x, y, width, height, mainStage, engine, world, "b");
-                impassables.add(impassable);
-            }*/
+            } else if (actualPropertyName.equals("left_flipper")) {
+                left_flippers.add(new LeftFlipper(x, y, width, height, rotation, mainStage, world));
+            } else if (actualPropertyName.equals("right_flipper")) {
+                right_flippers.add(new RightFlipper(x, y, width, height, rotation, mainStage, world));
+            }
         }
     }
 
 
-    private void initialize_gui() {
+    private void _initialize_gui() {
         // resources setup
 
         //score_label = new TextraLabel("test", AssetLoader.getLabelStyle("Play-Bold20white"));
