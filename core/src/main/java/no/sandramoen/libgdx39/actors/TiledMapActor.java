@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
+import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
@@ -31,9 +32,9 @@ public class TiledMapActor extends Actor {
 
 
     public TiledMapActor(TiledMap tiledMap, Stage stage) {
-        this.tiledMap = tiledMap;
+        TiledMapActor.tiledMap = tiledMap;
 
-        tiledMapRenderer = new OrthoCachedTiledMapRenderer(this.tiledMap, BaseGame.UNIT_SCALE);
+        tiledMapRenderer = new OrthoCachedTiledMapRenderer(TiledMapActor.tiledMap, BaseGame.UNIT_SCALE);
         tiledMapRenderer.setBlending(true);
 
         setMapSize();
@@ -43,8 +44,8 @@ public class TiledMapActor extends Actor {
     }
 
 
-    public ArrayList<MapObject> getRectangleList(String propertyName) {
-        ArrayList<MapObject> list = new ArrayList<MapObject>();
+    public ArrayList<RectangleMapObject> getRectangleList(String propertyName) {
+        ArrayList<RectangleMapObject> list = new ArrayList<>();
 
         for (MapLayer layer : tiledMap.getLayers()) {
             for (MapObject obj : layer.getObjects()) {
@@ -53,8 +54,26 @@ public class TiledMapActor extends Actor {
 
                 MapProperties props = obj.getProperties();
 
-                if (props.containsKey("name") && props.get("name").equals(propertyName))
-                    list.add(obj);
+                if (propertyName.equals(props.get("name")))
+                    list.add((RectangleMapObject)obj);
+            }
+        }
+        return list;
+    }
+
+
+    public ArrayList<PolygonMapObject> getPolygonList(String propertyName) {
+        ArrayList<PolygonMapObject> list = new ArrayList<>();
+
+        for (MapLayer layer : tiledMap.getLayers()) {
+            for (MapObject obj : layer.getObjects()) {
+                if (!(obj instanceof PolygonMapObject))
+                    continue;
+
+                MapProperties props = obj.getProperties();
+
+                if (propertyName.equals(props.get("name")))
+                    list.add((PolygonMapObject) obj);
             }
         }
         return list;
@@ -62,7 +81,7 @@ public class TiledMapActor extends Actor {
 
 
     public ArrayList<MapObject> getTileList(String layerName, String propertyName) {
-        ArrayList<MapObject> list = new ArrayList();
+        ArrayList<MapObject> list = new ArrayList<>();
 
         for (MapLayer layer : tiledMap.getLayers()) {
             if (layer.getName().equalsIgnoreCase(layerName))
@@ -79,7 +98,7 @@ public class TiledMapActor extends Actor {
                     TiledMapTile t = tmtmo.getTile();
                     MapProperties defaultProps = t.getProperties();
 
-                    if (defaultProps.containsKey("name") && defaultProps.get("name").equals(propertyName))
+                    if (propertyName.equals(props.get("name")))
                         list.add(obj);
 
                     // get list of default property keys
@@ -90,9 +109,7 @@ public class TiledMapActor extends Actor {
                         String key = propertyKeys.next();
 
                         // check if value already exists; if not, create property with default value
-                        if (props.containsKey(key))
-                            continue;
-                        else {
+                        if (!props.containsKey(key)) {
                             Object value = defaultProps.get(key);
                             props.put(key, value);
                         }
