@@ -7,6 +7,7 @@ import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Array;
 
 import no.sandramoen.libgdx39.actors.*;
@@ -82,10 +83,8 @@ public class LevelScreen extends BaseScreen {
 
         //ball.setPosition(new Vector2(BaseGame.WORLD_WIDTH - 0.65f, 0.75f));
 
-        // check ball lost
-        if (ball.is_lost) {
-            BaseGame.setActiveScreen(new LevelScreen());
-        }
+        if (ball.is_lost)
+            _game_over();
     }
 
 
@@ -113,7 +112,7 @@ public class LevelScreen extends BaseScreen {
                 flipper.activate();
         }
         if (keycode == Keys.SPACE) { // todo: PLUNGER: only available when ball is in the bottom of the ramp...
-            ball.body.setLinearVelocity(0, 20f);
+            ball.body.setLinearVelocity(0, MathUtils.random(15f, 30f));
         }
 
         return super.keyDown(keycode);
@@ -142,6 +141,14 @@ public class LevelScreen extends BaseScreen {
         //overlay.setOpacity(0f);
 
         return super.touchDown(screenX, screenY, pointer, button);
+    }
+
+
+    private void _game_over() {
+        mainStage.addAction(Actions.sequence(
+            Actions.delay(1f),
+            Actions.run(() -> BaseGame.setActiveScreen(new LevelScreen()))
+        ));
     }
 
 
