@@ -12,14 +12,15 @@ public class PolygonObstacle extends BaseActor {
 
     public PolygonObstacle(Stage stage, PolygonMapObject poly, World world) {
         super(poly.getPolygon().getX() * BaseGame.UNIT_SCALE, poly.getPolygon().getY() * BaseGame.UNIT_SCALE, stage);
+
         setBoundaryPolygon(new Polygon(poly.getPolygon().getVertices()));
         setScale(BaseGame.UNIT_SCALE);
         setDebug(true);
         stage.addActor(this);
 
-
         createBody(world);
     }
+
 
     private Body createBody(World world) {
         BodyDef bodyDef = new BodyDef();
@@ -49,5 +50,4 @@ public class PolygonObstacle extends BaseActor {
 
         return body;
     }
-
 }

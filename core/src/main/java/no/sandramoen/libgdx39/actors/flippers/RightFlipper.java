@@ -24,6 +24,7 @@ public class RightFlipper extends BaseActor {
     private float speed = 20f;
     private float torque = 100_000f;
     private float resting_angle = 30f;
+    private float held_down_angle = 30f;
 
 
     public RightFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
@@ -126,8 +127,8 @@ public class RightFlipper extends BaseActor {
 
         jointDef.referenceAngle = 0f;
         jointDef.enableLimit = true;
-        jointDef.lowerAngle = 0f;
         jointDef.upperAngle = resting_angle * MathUtils.degreesToRadians;
+        jointDef.lowerAngle = -held_down_angle * MathUtils.degreesToRadians;
 
         jointDef.enableMotor = true;
         jointDef.motorSpeed = 0f;

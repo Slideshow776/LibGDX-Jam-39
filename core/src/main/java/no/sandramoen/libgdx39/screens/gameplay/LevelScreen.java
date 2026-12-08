@@ -31,6 +31,7 @@ public class LevelScreen extends BaseScreen {
     private TiledMapActor tilemap;
 
     private TextraLabel score_label;
+    private TextraLabel slap_label;
 
     private BaseActor overlay;
     private Ball ball;
@@ -38,10 +39,12 @@ public class LevelScreen extends BaseScreen {
     private Array<RightFlipper> right_flippers;
     private Array<PolygonObstacle> polygon_obstacles;
 
-    private BaseProgressBar score_bar;
     private Vector3 _original_camera_position;
     private int score;
+    private int slap_level;
     private Plunger plunger;
+    private boolean is_flippers_disabled = false;
+    private final int TILT_LEVEL = 5;
 
 
     public LevelScreen() {
@@ -113,6 +116,18 @@ public class LevelScreen extends BaseScreen {
             }
         }
         score_label.setText(""+score);
+
+        // slap label
+        if (slap_level == 0 && !is_flippers_disabled) {
+            slap_label.setVisible(false);
+        } else if (slap_level > TILT_LEVEL) {
+            slap_label.setText("Tilt!");
+            slap_label.setVisible(true);
+            is_flippers_disabled = true;
+        } else if (slap_level > 1 && !is_flippers_disabled){
+            slap_label.setText("Danger!");
+            slap_label.setVisible(true);
+        }
     }
 
 
@@ -132,17 +147,20 @@ public class LevelScreen extends BaseScreen {
         }
 
         if (keycode == Keys.CONTROL_LEFT) {
-            for (LeftFlipper flipper : left_flippers)
-                flipper.activate();
+            if (!is_flippers_disabled)
+                for (LeftFlipper flipper : left_flippers)
+                    flipper.activate();
         }
         if (keycode == Keys.CONTROL_RIGHT) {
-            for (RightFlipper flipper : right_flippers)
-                flipper.activate();
+            if (!is_flippers_disabled)
+                for (RightFlipper flipper : right_flippers)
+                    flipper.activate();
         }
         if (keycode == Keys.SPACE) {
             plunger.press();
         }
-        if (keycode == Keys.ENTER) { // nudging
+        if (keycode == Keys.ENTER) { // slap save
+            slap_level += 1;
             ball.body.applyLinearImpulse(
                 MathUtils.random(-0.2f, 0.2f),
                 0f,
@@ -157,7 +175,9 @@ public class LevelScreen extends BaseScreen {
                 Actions.run(() -> {
                     ball.isShakyCam = false;
                     _reset_camera_position();
-                })
+                }),
+                Actions.delay(0.5f),
+                Actions.run(() -> slap_level = 0)
             ));
 
         }
@@ -246,7 +266,8 @@ public class LevelScreen extends BaseScreen {
 
 
     private void _initialize_gui() {
-        score_label = new TextraLabel("test", AssetLoader.getLabelStyle("Play-Bold20white"));
+        score_label = new TextraLabel("", AssetLoader.getLabelStyle("Play-Bold20white"));
+        slap_label = new TextraLabel("Danger!", AssetLoader.getLabelStyle("Play-Bold20white"));
 
         // ui setup
         uiTable.defaults()
@@ -254,6 +275,11 @@ public class LevelScreen extends BaseScreen {
         ;
 
         uiTable.add(score_label)
+            .expandY()
+            .top()
+            .row();
+        ;
+        uiTable.add(slap_label)
             .expandY()
             .top()
         ;

@@ -72,11 +72,11 @@
   <object id="78" x="128" y="124">
    <polygon points="0,0 -13,-12.5 0,-25"/>
   </object>
-  <object id="79" x="89" y="133">
-   <polygon points="0,0 20.4,-14 30,-3.5"/>
+  <object id="79" x="90" y="135">
+   <polygon points="0,0 19.72,-16 29,-4"/>
   </object>
-  <object id="82" x="24.2308" y="119">
-   <polygon points="0,0 28.7692,14 -5.23077,11.8462"/>
+  <object id="82" x="23.9231" y="119">
+   <polygon points="0,0 27.0769,16 -4.92308,13.5385"/>
   </object>
   <object id="83" x="19" y="112">
    <polygon points="0,0 -10,-13 -10,12"/>
