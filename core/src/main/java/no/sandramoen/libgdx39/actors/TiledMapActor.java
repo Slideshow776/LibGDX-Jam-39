@@ -30,7 +30,6 @@ public class TiledMapActor extends Actor {
     private static TiledMap tiledMap;
     private OrthoCachedTiledMapRenderer tiledMapRenderer;
 
-
     public TiledMapActor(TiledMap tiledMap, Stage stage) {
         TiledMapActor.tiledMap = tiledMap;
 
@@ -62,18 +61,14 @@ public class TiledMapActor extends Actor {
     }
 
 
-    public ArrayList<PolygonMapObject> getPolygonList(String propertyName) {
+    public ArrayList<PolygonMapObject> getPolygonList() {
         ArrayList<PolygonMapObject> list = new ArrayList<>();
 
         for (MapLayer layer : tiledMap.getLayers()) {
             for (MapObject obj : layer.getObjects()) {
                 if (!(obj instanceof PolygonMapObject))
                     continue;
-
-                MapProperties props = obj.getProperties();
-
-                if (propertyName.equals(props.get("name")))
-                    list.add((PolygonMapObject) obj);
+                list.add((PolygonMapObject) obj);
             }
         }
         return list;

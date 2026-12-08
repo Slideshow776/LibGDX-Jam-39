@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
+import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -17,6 +18,8 @@ import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 import no.sandramoen.libgdx39.utils.BaseScreen;
 
+import java.util.ArrayList;
+
 public class LevelScreen extends BaseScreen {
 
     private TiledMapActor tilemap;
@@ -25,6 +28,7 @@ public class LevelScreen extends BaseScreen {
     private Ball ball;
     private Array<LeftFlipper> left_flippers;
     private Array<RightFlipper> right_flippers;
+    private Array<PolygonObstacle> polygon_obstacles;
 
     private BaseProgressBar score_bar;
 
@@ -54,6 +58,11 @@ public class LevelScreen extends BaseScreen {
         ball = new Ball(4.5f - 0.25f / 2, 0f, mainStage, world);
         ball.body.setLinearVelocity(MathUtils.random(-2f, 2f), 10f);
 
+        polygon_obstacles = new Array<>();
+        ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
+        for (PolygonMapObject pmo: mapPolyList) {
+            polygon_obstacles.add(new PolygonObstacle(mainStage, pmo));
+        }
         // gui
         _initialize_gui();
     }

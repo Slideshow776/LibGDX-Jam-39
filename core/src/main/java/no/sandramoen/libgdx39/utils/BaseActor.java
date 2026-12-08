@@ -383,6 +383,9 @@ public class BaseActor extends Group {
         boundaryPolygon = new Polygon(vertices);
     }
 
+    public void setBoundaryPolygon(Polygon existingPolygon) {
+        boundaryPolygon = existingPolygon;
+    }
     public void setBoundaryPolygon(int numSides, float scale) {
         float w = getWidth() * scale;
         float h = getHeight() * scale;
