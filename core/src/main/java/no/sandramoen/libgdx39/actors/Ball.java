@@ -32,6 +32,7 @@ public class Ball extends BaseActor {
         setOrigin(Align.center);
 
         body = createBody(world);
+        //body.setBullet(true);
         addAction(Actions.sequence(
             Actions.delay(1f),
             Actions.run(() -> is_collidable = true)

@@ -19,7 +19,6 @@ public class CollisionListener implements ContactListener {
         String entityB = contact.getFixtureB().getUserData().toString();
 
         checkCollidesWithLoseSensor(contact, entityA, entityB);
-        checkCollidesWithPlungerSensor(contact, entityA, entityB);
         checkCollidesPassiveWithBumper(contact, entityA, entityB);
         checkCollidesWithActiveBumper(contact, entityA, entityB);
     }
@@ -56,19 +55,6 @@ public class CollisionListener implements ContactListener {
             Ball ball = (Ball) contact.getFixtureB().getBody().getUserData();
             if (ball.is_collidable)
                 ball.is_lost = true;
-        }
-    }
-
-
-    private void checkCollidesWithPlungerSensor(Contact contact, String entityA, String entityB) {
-        if (entityA == "ball" && entityB == "plunger_sensor") {
-            Ball ball = (Ball) contact.getFixtureA().getBody().getUserData();
-            if (ball.is_collidable)
-                ball.is_lost = true;
-        } else if (entityA == "plunger_sensor" && entityB == "ball") {
-            Ball ball = (Ball) contact.getFixtureB().getBody().getUserData();
-            if (ball.is_collidable)
-                ball.is_in_plunger = true;
         }
     }
 

@@ -41,6 +41,7 @@ public class LevelScreen extends BaseScreen {
     private BaseProgressBar score_bar;
     private Vector3 _original_camera_position;
     private int score;
+    private Plunger plunger;
 
 
     public LevelScreen() {
@@ -67,7 +68,8 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("right_flipper");
         _initializeMapActors("passive_bumper");
         _initializeMapActors("active_bumper");
-        ball = new Ball(BaseGame.WORLD_WIDTH - 0.65f, 0.75f, mainStage, world);
+        _initializeMapActors("plunger");
+        ball = new Ball(BaseGame.WORLD_WIDTH - 0.8f, 4.25f, mainStage, world);
 
         polygon_obstacles = new Array<>();
         ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
@@ -138,7 +140,7 @@ public class LevelScreen extends BaseScreen {
                 flipper.activate();
         }
         if (keycode == Keys.SPACE) {
-            ball.plunge();
+            plunger.press();
         }
         if (keycode == Keys.ENTER) { // nudging
             ball.body.applyLinearImpulse(
@@ -174,7 +176,9 @@ public class LevelScreen extends BaseScreen {
             for (RightFlipper flipper : right_flippers)
                 flipper.deactivate();
         }
-
+        if (keycode == Keys.SPACE) {
+            plunger.release();
+        }
         return super.keyUp(keycode);
     }
 
@@ -234,6 +238,8 @@ public class LevelScreen extends BaseScreen {
                 new PassiveBumper(x, y, width, mainStage, world);
             } else if (actualPropertyName.equals("active_bumper")) {
                 new ActiveBumper(x, y, width, mainStage, world);
+            } else if (actualPropertyName.equals("plunger")) {
+                plunger = new Plunger(x, y, width, height, mainStage, world);
             }
         }
     }
