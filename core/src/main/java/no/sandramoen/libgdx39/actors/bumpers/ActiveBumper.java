@@ -1,5 +1,6 @@
-package no.sandramoen.libgdx39.actors;
+package no.sandramoen.libgdx39.actors.bumpers;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
@@ -12,13 +13,14 @@ import com.badlogic.gdx.utils.Align;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
-public class Bumper extends BaseActor {
-    public Bumper(float x, float y, float diameter, Stage stage, World world) {
+public class ActiveBumper extends BaseActor {
+    public ActiveBumper(float x, float y, float diameter, Stage stage, World world) {
         super(x, y, stage);
 
-        loadImage("particle");
+        loadImage("32_circle");
         setSize(diameter, diameter);
         setOrigin(Align.center);
+        setColor(Color.RED);
 
         createBody(world);
     }
@@ -38,14 +40,14 @@ public class Bumper extends BaseActor {
         FixtureDef fixtureDef = new FixtureDef();
         fixtureDef.shape = circle;
         fixtureDef.density = 1f;
-        fixtureDef.restitution = 1.6f;
+        fixtureDef.restitution = 2f;
         fixtureDef.friction = 0.0f;
 
         fixtureDef.filter.categoryBits = BaseGame.BOX2D_BALL;
         fixtureDef.filter.maskBits = BaseGame.BOX2D_ALL;
 
         Fixture fixture = body.createFixture(fixtureDef);
-        fixture.setUserData("ball");
+        fixture.setUserData("active_bumper");
         circle.dispose();
 
         return body;

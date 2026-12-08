@@ -21,11 +21,9 @@ public class LeftFlipper extends BaseActor {
     public Body body;
 
     private RevoluteJoint joint;
-    private float restingAngle;
-    private float activatedAngle;
     private float speed = 20f;
     private float torque = 100_000f;
-
+    private float resting_angle = 30f;
 
     public LeftFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
         super(x, y, stage);
@@ -37,13 +35,8 @@ public class LeftFlipper extends BaseActor {
         setRotation(rotation);
         setColor(Color.PINK);
 
-        // rotation
-        restingAngle = -rotation * MathUtils.degreesToRadians;
-        activatedAngle = restingAngle + 45 * MathUtils.degreesToRadians;
-
         // bodies
         body = createBody(world);
-        body.setTransform(body.getPosition(), restingAngle);
         create_joint(world);
 
         deactivate();
@@ -74,7 +67,6 @@ public class LeftFlipper extends BaseActor {
 
 
     public void setPosition(Vector2 position) {
-        body.setTransform(position, restingAngle);
         body.setLinearVelocity(0, 0);
         body.setAngularVelocity(0);
     }
@@ -132,7 +124,7 @@ public class LeftFlipper extends BaseActor {
 
         jointDef.referenceAngle = 0f;
         jointDef.enableLimit = true;
-        jointDef.lowerAngle = -45f * MathUtils.degreesToRadians;
+        jointDef.lowerAngle = -resting_angle * MathUtils.degreesToRadians;
         jointDef.upperAngle = 0f;
 
         jointDef.enableMotor = true;

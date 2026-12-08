@@ -4,8 +4,11 @@ import com.badlogic.gdx.physics.box2d.Contact;
 import com.badlogic.gdx.physics.box2d.ContactImpulse;
 import com.badlogic.gdx.physics.box2d.ContactListener;
 import com.badlogic.gdx.physics.box2d.Manifold;
+import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 
 import no.sandramoen.libgdx39.actors.Ball;
+import no.sandramoen.libgdx39.actors.bumpers.ActiveBumper;
+import no.sandramoen.libgdx39.actors.bumpers.PassiveBumper;
 
 public class CollisionListener implements ContactListener {
 
@@ -16,7 +19,8 @@ public class CollisionListener implements ContactListener {
         String entityB = contact.getFixtureB().getUserData().toString();
 
         checkCollidesWithSensor(contact, entityA, entityB);
-        //checkFartsColliding(contact, entityA, entityB);
+        checkCollidesPassiveWithBumper(contact, entityA, entityB);
+        checkCollidesWithActiveBumper(contact, entityA, entityB);
     }
 
 
@@ -55,29 +59,39 @@ public class CollisionListener implements ContactListener {
     }
 
 
-    private void checkFartsColliding(Contact contact, String entityA, String entityB) {
-        /*if (!Objects.equals(entityA, "fart") || !Objects.equals(entityB, "fart"))
-            return;
-
-        Fart fartA = (Fart) contact.getFixtureA().getBody().getUserData();
-        Fart fartB = (Fart) contact.getFixtureB().getBody().getUserData();
-
-        if (fartA.size == BaseGame.sizes.get(BaseGame.sizes.size - 1))
-            return;
-
-        *//*fartA.collide();
-        fartB.collide();*//*
-
-        if (fartA.size == fartB.size) {
-            // Calculate the midpoint between fartA and fartB
-            float centerX = (fartA.getX() + fartA.getWidth() / 2 + fartB.getX() + fartB.getWidth() / 2) / 2;
-            float centerY = (fartA.getY() + fartA.getHeight() / 2 + fartB.getY() + fartB.getHeight() / 2) / 2;
-            fartA.spawnNewFart = new Vector2(centerX, centerY);
-
-            // Mark both farts for removal
-            fartA.isRemoving = true;
-            fartB.isRemoving = true;
-        }*/
-
+    private void checkCollidesPassiveWithBumper(Contact contact, String entityA, String entityB) {
+        PassiveBumper bumper = null;
+        if (entityA == "ball" && entityB == "passive_bumper")
+            bumper = (PassiveBumper) contact.getFixtureB().getBody().getUserData();
+        else if (entityA == "passive_bumper" && entityB == "ball")
+            bumper = (PassiveBumper) contact.getFixtureA().getBody().getUserData();
+        if (bumper != null) {
+            float amount = 0.05f;
+            float duration = .1f;
+            bumper.addAction(Actions.sequence(
+                Actions.scaleTo(1f - amount, 1f - amount, duration),
+                Actions.scaleTo(1f + amount, 1f + amount, duration),
+                Actions.scaleTo(1.0f, 1.0f, duration)
+            ));
+        }
     }
+
+    private void checkCollidesWithActiveBumper(Contact contact, String entityA, String entityB) {
+        ActiveBumper bumper = null;
+        if (entityA == "ball" && entityB == "active_bumper")
+            bumper = (ActiveBumper) contact.getFixtureB().getBody().getUserData();
+        else if (entityA == "active_bumper" && entityB == "ball")
+            bumper = (ActiveBumper) contact.getFixtureA().getBody().getUserData();
+        if (bumper != null) {
+            float amount = 0.8f;
+            float duration = .1f;
+            bumper.addAction(Actions.sequence(
+                Actions.scaleTo(1f - amount, 1f - amount, duration),
+                Actions.scaleTo(1f + amount, 1f + amount, duration),
+                Actions.scaleTo(1.0f, 1.0f, duration)
+            ));
+        }
+    }
+
+
 }

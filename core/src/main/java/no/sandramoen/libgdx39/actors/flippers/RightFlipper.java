@@ -21,10 +21,9 @@ public class RightFlipper extends BaseActor {
     public Body body;
 
     private RevoluteJoint joint;
-    private float restingAngle;
-    private float activatedAngle;
     private float speed = 20f;
     private float torque = 100_000f;
+    private float resting_angle = 30f;
 
 
     public RightFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
@@ -37,13 +36,9 @@ public class RightFlipper extends BaseActor {
         setRotation(-rotation);
         setColor(Color.PINK);
 
-        // rotation
-        restingAngle = rotation * MathUtils.degreesToRadians;
-        activatedAngle = restingAngle + 45 * MathUtils.degreesToRadians;
 
         // bodies
         body = createBody(world);
-        body.setTransform(body.getPosition(), restingAngle);
         create_joint(world);
 
         deactivate();
@@ -74,7 +69,6 @@ public class RightFlipper extends BaseActor {
 
 
     public void setPosition(Vector2 position) {
-        body.setTransform(position, restingAngle);
         body.setLinearVelocity(0, 0);
         body.setAngularVelocity(0);
     }
@@ -133,7 +127,7 @@ public class RightFlipper extends BaseActor {
         jointDef.referenceAngle = 0f;
         jointDef.enableLimit = true;
         jointDef.lowerAngle = 0f;
-        jointDef.upperAngle = 45 * MathUtils.degreesToRadians;
+        jointDef.upperAngle = resting_angle * MathUtils.degreesToRadians;
 
         jointDef.enableMotor = true;
         jointDef.motorSpeed = 0f;
