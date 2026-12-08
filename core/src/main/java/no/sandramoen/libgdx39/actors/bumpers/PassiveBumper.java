@@ -14,6 +14,10 @@ import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
 public class PassiveBumper extends BaseActor {
+    public int score = 0;
+    public final int SCORE = 50;
+
+
     public PassiveBumper(float x, float y, float diameter, Stage stage, World world) {
         super(x, y, stage);
 

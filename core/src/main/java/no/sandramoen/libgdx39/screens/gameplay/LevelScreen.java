@@ -8,8 +8,10 @@ import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Array;
+import com.github.tommyettinger.textra.TextraLabel;
 
 import no.sandramoen.libgdx39.actors.*;
 import no.sandramoen.libgdx39.actors.bumpers.ActiveBumper;
@@ -28,6 +30,8 @@ public class LevelScreen extends BaseScreen {
 
     private TiledMapActor tilemap;
 
+    private TextraLabel score_label;
+
     private BaseActor overlay;
     private Ball ball;
     private Array<LeftFlipper> left_flippers;
@@ -36,6 +40,7 @@ public class LevelScreen extends BaseScreen {
 
     private BaseProgressBar score_bar;
     private Vector3 _original_camera_position;
+    private int score;
 
 
     public LevelScreen() {
@@ -90,8 +95,22 @@ public class LevelScreen extends BaseScreen {
 
         //ball.setPosition(new Vector2(BaseGame.WORLD_WIDTH - 0.65f, 0.75f));
 
-        if (ball.is_lost)
+        if (ball.is_lost) {
             _game_over();
+            return;
+        }
+
+        // count score
+        for (Actor actor : mainStage.getActors()) {
+            if (actor instanceof ActiveBumper) {
+                score += ((ActiveBumper) actor).score;
+                ((ActiveBumper) actor).score = 0;
+            } else if (actor instanceof PassiveBumper) {
+                score += ((PassiveBumper) actor).score;
+                ((PassiveBumper) actor).score = 0;
+            }
+        }
+        score_label.setText(""+score);
     }
 
 
@@ -221,24 +240,17 @@ public class LevelScreen extends BaseScreen {
 
 
     private void _initialize_gui() {
-        // resources setup
-
-        //score_label = new TextraLabel("test", AssetLoader.getLabelStyle("Play-Bold20white"));
+        score_label = new TextraLabel("test", AssetLoader.getLabelStyle("Play-Bold20white"));
 
         // ui setup
         uiTable.defaults()
             .padTop(Gdx.graphics.getHeight() * .02f)
         ;
 
-        uiTable.add()
-            .padTop(Gdx.graphics.getHeight() * .1f)
-            .row()
+        uiTable.add(score_label)
+            .expandY()
+            .top()
         ;
-
-        score_bar = new BaseProgressBar(0f, Gdx.graphics.getHeight() * 0.975f, uiStage);
-        score_bar.setOpacity(0f);
-
-        //uiTable.add(score_label);
         //uiTable.setDebug(true);
     }
 }

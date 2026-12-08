@@ -80,6 +80,7 @@ public class CollisionListener implements ContactListener {
         else if (entityA == "passive_bumper" && entityB == "ball")
             bumper = (PassiveBumper) contact.getFixtureA().getBody().getUserData();
         if (bumper != null) {
+            bumper.score = bumper.SCORE;
             float amount = 0.05f;
             float duration = .1f;
             bumper.addAction(Actions.sequence(
@@ -98,6 +99,7 @@ public class CollisionListener implements ContactListener {
         else if (entityA == "active_bumper" && entityB == "ball")
             bumper = (ActiveBumper) contact.getFixtureA().getBody().getUserData();
         if (bumper != null) {
+            bumper.score = bumper.SCORE;
             float amount = 0.8f;
             float duration = .1f;
             bumper.addAction(Actions.sequence(
