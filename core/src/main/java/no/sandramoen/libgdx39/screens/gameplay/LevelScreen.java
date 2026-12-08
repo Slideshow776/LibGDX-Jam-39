@@ -56,6 +56,7 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("wall");
         _initializeMapActors("left_flipper");
         _initializeMapActors("right_flipper");
+        _initializeMapActors("bumper");
         ball = new Ball(BaseGame.WORLD_WIDTH - 0.65f, 0.75f, mainStage, world);
 
         polygon_obstacles = new Array<>();
@@ -179,6 +180,8 @@ public class LevelScreen extends BaseScreen {
                 left_flippers.add(new LeftFlipper(x, y, width, height, rotation, mainStage, world));
             } else if (actualPropertyName.equals("right_flipper")) {
                 right_flippers.add(new RightFlipper(x, y, width, height, rotation, mainStage, world));
+            } else if (actualPropertyName.equals("bumper")) {
+                new Bumper(x, y, width, mainStage, world);
             }
         }
     }
