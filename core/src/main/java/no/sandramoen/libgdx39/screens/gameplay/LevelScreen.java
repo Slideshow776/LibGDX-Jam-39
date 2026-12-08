@@ -61,7 +61,7 @@ public class LevelScreen extends BaseScreen {
         polygon_obstacles = new Array<>();
         ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
         for (PolygonMapObject pmo: mapPolyList) {
-            polygon_obstacles.add(new PolygonObstacle(mainStage, pmo));
+            polygon_obstacles.add(new PolygonObstacle(mainStage, pmo, world));
         }
         // gui
         _initialize_gui();
