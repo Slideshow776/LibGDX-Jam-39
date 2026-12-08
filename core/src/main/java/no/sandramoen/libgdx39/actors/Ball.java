@@ -1,6 +1,7 @@
 package no.sandramoen.libgdx39.actors;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -27,9 +28,10 @@ public class Ball extends BaseActor {
     public Ball(float x, float y, Stage stage, World world) {
         super(x, y, stage);
 
-        loadImage("particle");
+        loadImage("32_circle");
         setSize(diameter, diameter);
         setOrigin(Align.center);
+        setColor(Color.BLACK);
 
         body = createBody(world);
         //body.setBullet(true);

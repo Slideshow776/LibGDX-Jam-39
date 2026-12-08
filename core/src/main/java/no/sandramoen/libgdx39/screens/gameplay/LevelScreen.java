@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.textra.TextraLabel;
 
@@ -32,6 +33,7 @@ public class LevelScreen extends BaseScreen {
 
     private TextraLabel score_label;
     private TextraLabel slap_label;
+    private TextraLabel num_balls_left_label;
 
     private BaseActor overlay;
     private Ball ball;
@@ -45,7 +47,8 @@ public class LevelScreen extends BaseScreen {
     private Plunger plunger;
     private boolean is_flippers_disabled = false;
     private final int TILT_LEVEL = 5;
-
+    private int num_balls_left = 3;
+    private Vector2 ball_starting_position;
 
     public LevelScreen() {
     }
@@ -72,7 +75,8 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("passive_bumper");
         _initializeMapActors("active_bumper");
         _initializeMapActors("plunger");
-        ball = new Ball(BaseGame.WORLD_WIDTH - 0.8f, 4.25f, mainStage, world);
+        ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.8f, 4.25f);
+        ball = new Ball(ball_starting_position.x, ball_starting_position.y, mainStage, world);
 
         polygon_obstacles = new Array<>();
         ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
@@ -87,21 +91,11 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public void update(float delta) {
-        // controls
-
-        /*if (Gdx.input.isKeyPressed(Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Keys.SPACE)) {
-            for (RightFlipper flipper : left_flippers)
-                flipper.activate();
-        }
-        if (Gdx.input.isKeyPressed(Keys.CONTROL_RIGHT) || Gdx.input.isKeyPressed(Keys.SPACE)) {
-            for (RightFlipper flipper : right_flippers)
-                flipper.activate();
-        }*/
-
-        //ball.setPosition(new Vector2(BaseGame.WORLD_WIDTH - 0.65f, 0.75f));
-
         if (ball.is_lost) {
-            _game_over();
+            if (num_balls_left > 0)
+                _reset();
+            /*else
+                _game_over();*/
             return;
         }
 
@@ -265,23 +259,45 @@ public class LevelScreen extends BaseScreen {
     }
 
 
+    private void _reset() {
+        slap_level = 0;
+        num_balls_left--;
+        ball.is_lost = false;
+
+        num_balls_left_label.setText(num_balls_left + "x  ");
+        num_balls_left_label.setOrigin(Align.center);
+        num_balls_left_label.addAction(Actions.sequence(
+            Actions.delay(0.25f),
+            Actions.scaleTo(1.8f, 1.8f, 0.125f),
+            Actions.scaleTo(1.0f, 1.0f, 0.125f),
+            Actions.run(() -> ball.setPosition(new Vector2(ball_starting_position.x, ball_starting_position.y)))
+        ));
+    }
+
+
     private void _initialize_gui() {
-        score_label = new TextraLabel("", AssetLoader.getLabelStyle("Play-Bold20white"));
-        slap_label = new TextraLabel("Danger!", AssetLoader.getLabelStyle("Play-Bold20white"));
+        score_label = new TextraLabel("", AssetLoader.getLabelStyle("Play-Bold59white"));
+        slap_label = new TextraLabel("Danger!", AssetLoader.getLabelStyle("Play-Bold59white"));
+        num_balls_left_label = new TextraLabel("3x  ", AssetLoader.getLabelStyle("Play-Bold20white"));
+        //num_balls_left_label.setScale(0.5f);
 
         // ui setup
         uiTable.defaults()
             .padTop(Gdx.graphics.getHeight() * .02f)
+            .expand()
         ;
 
         uiTable.add(score_label)
-            .expandY()
             .top()
             .row();
         ;
         uiTable.add(slap_label)
-            .expandY()
             .top()
+            .row();
+        ;
+        uiTable.add(num_balls_left_label)
+            .right()
+            .bottom()
         ;
         //uiTable.setDebug(true);
     }
