@@ -42,7 +42,7 @@ public class BaseActor extends Group {
     public float animationWidth = getWidth();
     public float animationHeight = getWidth();
     public boolean isCollisionEnabled = true;
-    public float shakyCamIntensity = .5f; // less is less, more is more
+    public float shakyCamIntensity = .01f; // less is less, more is more
     public boolean isShakyCam = false;
 
     public final int ID = (ID_COUNTER++ % 9000) + 1000;

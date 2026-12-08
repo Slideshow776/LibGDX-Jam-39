@@ -1,5 +1,7 @@
 package no.sandramoen.libgdx39.actors;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
@@ -17,6 +19,7 @@ import no.sandramoen.libgdx39.utils.BaseGame;
 public class Ball extends BaseActor {
     public boolean is_lost;
     public boolean is_collidable;
+    public boolean is_in_plunger = true;
     public Body body;
     public float diameter = 0.25f;
 
@@ -33,6 +36,8 @@ public class Ball extends BaseActor {
             Actions.delay(1f),
             Actions.run(() -> is_collidable = true)
         ));
+
+        setWorldBounds(BaseGame.WORLD_WIDTH, BaseGame.WORLD_HEIGHT);
     }
 
 
@@ -54,6 +59,15 @@ public class Ball extends BaseActor {
     public void setPosition(Vector2 vector2) {
         body.setTransform(vector2, 0f);
         body.setLinearVelocity(0, 0);
+    }
+
+
+    public void plunge() {
+        if (!is_in_plunger)
+            return;
+
+        body.setLinearVelocity(0, MathUtils.random(15f, 30f));
+        is_in_plunger = false;
     }
 
 

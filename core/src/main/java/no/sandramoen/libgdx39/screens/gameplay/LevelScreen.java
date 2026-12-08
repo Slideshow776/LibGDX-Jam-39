@@ -7,6 +7,7 @@ import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Array;
 
@@ -34,6 +35,7 @@ public class LevelScreen extends BaseScreen {
     private Array<PolygonObstacle> polygon_obstacles;
 
     private BaseProgressBar score_bar;
+    private Vector3 _original_camera_position;
 
 
     public LevelScreen() {
@@ -69,6 +71,7 @@ public class LevelScreen extends BaseScreen {
         }
         // gui
         _initialize_gui();
+        _original_camera_position = new Vector3(mainStage.getCamera().position);
     }
 
 
@@ -115,8 +118,27 @@ public class LevelScreen extends BaseScreen {
             for (RightFlipper flipper : right_flippers)
                 flipper.activate();
         }
-        if (keycode == Keys.SPACE) { // todo: PLUNGER: only available when ball is in the bottom of the ramp...
-            ball.body.setLinearVelocity(0, MathUtils.random(15f, 30f));
+        if (keycode == Keys.SPACE) {
+            ball.plunge();
+        }
+        if (keycode == Keys.ENTER) { // nudging
+            ball.body.applyLinearImpulse(
+                MathUtils.random(-0.2f, 0.2f),
+                0f,
+                ball.body.getWorldCenter().x,
+                ball.body.getWorldCenter().y,
+                true
+            );
+
+            ball.isShakyCam = true;
+            ball.addAction(Actions.sequence(
+                Actions.delay(0.5f),
+                Actions.run(() -> {
+                    ball.isShakyCam = false;
+                    _reset_camera_position();
+                })
+            ));
+
         }
 
         return super.keyDown(keycode);
@@ -145,6 +167,12 @@ public class LevelScreen extends BaseScreen {
         //overlay.setOpacity(0f);
 
         return super.touchDown(screenX, screenY, pointer, button);
+    }
+
+
+    private void _reset_camera_position() {
+        mainStage.getCamera().position.x = _original_camera_position.x;
+        mainStage.getCamera().position.y = _original_camera_position.y;
     }
 
 
