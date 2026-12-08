@@ -55,8 +55,7 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("wall");
         _initializeMapActors("left_flipper");
         _initializeMapActors("right_flipper");
-        ball = new Ball(4.5f - 0.25f / 2, 0f, mainStage, world);
-        ball.body.setLinearVelocity(MathUtils.random(-2f, 2f), 10f);
+        ball = new Ball(BaseGame.WORLD_WIDTH - 0.65f, 0.75f, mainStage, world);
 
         polygon_obstacles = new Array<>();
         ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
@@ -81,7 +80,7 @@ public class LevelScreen extends BaseScreen {
                 flipper.activate();
         }*/
 
-        //ball.setPosition(new Vector2(4.5f - ball.diameter / 2, 0f));
+        //ball.setPosition(new Vector2(BaseGame.WORLD_WIDTH - 0.65f, 0.75f));
 
         // check ball lost
         if (ball.is_lost) {
@@ -105,13 +104,16 @@ public class LevelScreen extends BaseScreen {
             System.out.println("toggleDebug(uiStage)");
         }
 
-        if (keycode == Keys.CONTROL_LEFT || keycode == Keys.SPACE) {
+        if (keycode == Keys.CONTROL_LEFT) {
             for (LeftFlipper flipper : left_flippers)
                 flipper.activate();
         }
-        if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.SPACE) {
+        if (keycode == Keys.CONTROL_RIGHT) {
             for (RightFlipper flipper : right_flippers)
                 flipper.activate();
+        }
+        if (keycode == Keys.SPACE) { // todo: PLUNGER: only available when ball is in the bottom of the ramp...
+            ball.body.setLinearVelocity(0, 20f);
         }
 
         return super.keyDown(keycode);
@@ -120,11 +122,11 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public boolean keyUp(int keycode) {
-        if (keycode == Keys.CONTROL_LEFT || keycode == Keys.SPACE) {
+        if (keycode == Keys.CONTROL_LEFT) {
             for (LeftFlipper flipper : left_flippers)
                 flipper.deactivate();
         }
-        if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.SPACE) {
+        if (keycode == Keys.CONTROL_RIGHT) {
             for (RightFlipper flipper : right_flippers)
                 flipper.deactivate();
         }
