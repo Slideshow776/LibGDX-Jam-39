@@ -6,10 +6,11 @@ import com.badlogic.gdx.physics.box2d.ContactListener;
 import com.badlogic.gdx.physics.box2d.Manifold;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 
-import no.sandramoen.libgdx39.actors.Ball;
-import no.sandramoen.libgdx39.actors.bumpers.ActiveBumper;
-import no.sandramoen.libgdx39.actors.bumpers.DropTarget;
-import no.sandramoen.libgdx39.actors.bumpers.PassiveBumper;
+import no.sandramoen.libgdx39.actors.pinball.Ball;
+import no.sandramoen.libgdx39.actors.pinball.BashToy;
+import no.sandramoen.libgdx39.actors.pinball.bumpers.ActiveBumper;
+import no.sandramoen.libgdx39.actors.pinball.bumpers.DropTarget;
+import no.sandramoen.libgdx39.actors.pinball.bumpers.PassiveBumper;
 
 public class CollisionListener implements ContactListener {
 
@@ -23,6 +24,7 @@ public class CollisionListener implements ContactListener {
         checkCollidesPassiveWithBumper(contact, entityA, entityB);
         checkCollidesWithActiveBumper(contact, entityA, entityB);
         checkCollidesDropTarget(contact, entityA, entityB);
+        checkCollidesBashToy(contact, entityA, entityB);
     }
 
 
@@ -113,6 +115,19 @@ public class CollisionListener implements ContactListener {
 
         if (drop_target != null) {
             drop_target.drop_down();
+        }
+    }
+
+    private void checkCollidesBashToy(Contact contact, String entityA, String entityB) {
+        BashToy bash_toy = null;
+        if (entityA == "ball" && entityB == "bash_toy") {
+            bash_toy = (BashToy) contact.getFixtureB().getBody().getUserData();
+        } else if (entityA == "bash_toy" && entityB == "ball") {
+            bash_toy = (BashToy) contact.getFixtureA().getBody().getUserData();
+        }
+
+        if (bash_toy != null) {
+            bash_toy.triggered();
         }
     }
 }

@@ -1,13 +1,11 @@
 
-package no.sandramoen.libgdx39.actors;
+package no.sandramoen.libgdx39.actors.pinball;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Align;
-import com.github.tommyettinger.textra.TextraLabel;
 
-import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 

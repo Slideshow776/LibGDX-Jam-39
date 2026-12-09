@@ -1,4 +1,4 @@
-package no.sandramoen.libgdx39.actors.bumpers;
+package no.sandramoen.libgdx39.actors.pinball.bumpers;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.physics.box2d.Body;

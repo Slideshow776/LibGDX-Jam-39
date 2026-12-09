@@ -1,4 +1,4 @@
-package no.sandramoen.libgdx39.actors.flippers;
+package no.sandramoen.libgdx39.actors.pinball.flippers;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
@@ -17,7 +17,7 @@ import com.badlogic.gdx.utils.Align;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
-public class LeftFlipper extends BaseActor {
+public class RightFlipper extends BaseActor {
     public Body body;
 
     private RevoluteJoint joint;
@@ -26,15 +26,17 @@ public class LeftFlipper extends BaseActor {
     private float resting_angle = 30f;
     private float held_down_angle = 30f;
 
-    public LeftFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
+
+    public RightFlipper(float x, float y, float width, float height, float rotation, Stage stage, World world) {
         super(x, y, stage);
 
         // actor
         loadImage("whitePixel");
         setSize(width, height);
-        setOrigin(Align.left);
-        setRotation(rotation);
+        setOrigin(Align.right);
+        setRotation(-rotation);
         setColor(Color.PINK);
+
 
         // bodies
         body = createBody(world);
@@ -49,7 +51,7 @@ public class LeftFlipper extends BaseActor {
         super.act(delta);
 
         setPosition(
-            body.getPosition().x,
+            body.getPosition().x - getWidth(),
             body.getPosition().y - getHeight() / 2
         );
 
@@ -58,12 +60,12 @@ public class LeftFlipper extends BaseActor {
 
 
     public void activate() { // flips the flipper
-        joint.setMotorSpeed(speed);
+        joint.setMotorSpeed(-speed);
     }
 
 
     public void deactivate() { // return flipper to resting position
-        joint.setMotorSpeed(-speed);
+        joint.setMotorSpeed(speed);
     }
 
 
@@ -88,7 +90,7 @@ public class LeftFlipper extends BaseActor {
         rectangle.setAsBox(
             getWidth() / 2,
             getHeight() / 2,
-            new Vector2(getWidth() / 2, 0),
+            new Vector2(-getWidth() / 2, 0),
             0
         );
 
@@ -125,8 +127,8 @@ public class LeftFlipper extends BaseActor {
 
         jointDef.referenceAngle = 0f;
         jointDef.enableLimit = true;
-        jointDef.upperAngle = held_down_angle * MathUtils.degreesToRadians;
-        jointDef.lowerAngle = -resting_angle * MathUtils.degreesToRadians;
+        jointDef.upperAngle = resting_angle * MathUtils.degreesToRadians;
+        jointDef.lowerAngle = -held_down_angle * MathUtils.degreesToRadians;
 
         jointDef.enableMotor = true;
         jointDef.motorSpeed = 0f;

@@ -15,12 +15,15 @@ import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.textra.TextraLabel;
 
 import no.sandramoen.libgdx39.actors.*;
-import no.sandramoen.libgdx39.actors.bumpers.ActiveBumper;
-import no.sandramoen.libgdx39.actors.bumpers.DropTarget;
-import no.sandramoen.libgdx39.actors.bumpers.PassiveBumper;
-import no.sandramoen.libgdx39.actors.flippers.LeftFlipper;
-import no.sandramoen.libgdx39.actors.flippers.RightFlipper;
-import no.sandramoen.libgdx39.gui.BaseProgressBar;
+import no.sandramoen.libgdx39.actors.pinball.Ball;
+import no.sandramoen.libgdx39.actors.pinball.BashToy;
+import no.sandramoen.libgdx39.actors.pinball.LoseSensor;
+import no.sandramoen.libgdx39.actors.pinball.Plunger;
+import no.sandramoen.libgdx39.actors.pinball.bumpers.ActiveBumper;
+import no.sandramoen.libgdx39.actors.pinball.bumpers.DropTarget;
+import no.sandramoen.libgdx39.actors.pinball.bumpers.PassiveBumper;
+import no.sandramoen.libgdx39.actors.pinball.flippers.LeftFlipper;
+import no.sandramoen.libgdx39.actors.pinball.flippers.RightFlipper;
 import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
@@ -41,7 +44,10 @@ public class LevelScreen extends BaseScreen {
     private Array<LeftFlipper> left_flippers;
     private Array<RightFlipper> right_flippers;
     private Array<PolygonObstacle> polygon_obstacles;
+    private Array<ActiveBumper> active_bumpers;
+    private Array<PassiveBumper> passive_bumpers;
     private Array<DropTarget> drop_targets;
+    private Array<BashToy> bash_toys;
 
     private Vector3 _original_camera_position;
     private int score;
@@ -72,6 +78,9 @@ public class LevelScreen extends BaseScreen {
         left_flippers = new Array<LeftFlipper>();
         right_flippers = new Array<RightFlipper>();
         drop_targets = new Array<DropTarget>();
+        passive_bumpers = new Array<PassiveBumper>();
+        active_bumpers = new Array<ActiveBumper>();
+        bash_toys = new Array<BashToy>();
         _initializeMapActors("wall");
         _initializeMapActors("left_flipper");
         _initializeMapActors("right_flipper");
@@ -79,6 +88,7 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("active_bumper");
         _initializeMapActors("plunger");
         _initializeMapActors("drop_target");
+        _initializeMapActors("bash_toy");
         ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.8f, 4.25f);
         ball = new Ball(ball_starting_position.x, ball_starting_position.y, mainStage, world);
 
@@ -104,17 +114,21 @@ public class LevelScreen extends BaseScreen {
         }
 
         // count score
-        for (Actor actor : mainStage.getActors()) {
-            if (actor instanceof ActiveBumper) {
-                score += ((ActiveBumper) actor).score;
-                ((ActiveBumper) actor).score = 0;
-            } else if (actor instanceof PassiveBumper) {
-                score += ((PassiveBumper) actor).score;
-                ((PassiveBumper) actor).score = 0;
-            } else if (actor instanceof DropTarget) {
-                score += ((DropTarget) actor).score;
-                ((DropTarget) actor).score = 0;
-            }
+        for (PassiveBumper bumper : passive_bumpers){
+            score += bumper.score;
+            bumper.score = 0;
+        }
+        for (ActiveBumper bumper : active_bumpers){
+            score += bumper.score;
+            bumper.score = 0;
+        }
+        for (DropTarget target : drop_targets){
+            score += target.score;
+            target.score = 0;
+        }
+        for (BashToy toy : bash_toys){
+            score += toy.score;
+            toy.score = 0;
         }
         score_label.setText(""+score);
 
@@ -259,13 +273,15 @@ public class LevelScreen extends BaseScreen {
             } else if (actualPropertyName.equals("right_flipper")) {
                 right_flippers.add(new RightFlipper(x, y, width, height, rotation, mainStage, world));
             } else if (actualPropertyName.equals("passive_bumper")) {
-                new PassiveBumper(x, y, width, mainStage, world);
+                passive_bumpers.add(new PassiveBumper(x, y, width, mainStage, world));
             } else if (actualPropertyName.equals("active_bumper")) {
-                new ActiveBumper(x, y, width, mainStage, world);
+                active_bumpers.add(new ActiveBumper(x, y, width, mainStage, world));
             } else if (actualPropertyName.equals("plunger")) {
                 plunger = new Plunger(x, y, width, height, mainStage, world);
             } else if (actualPropertyName.equals("drop_target")) {
                 drop_targets.add(new DropTarget(x, y, width, height, rotation, mainStage, world));
+            } else if (actualPropertyName.equals("bash_toy")) {
+                bash_toys.add(new BashToy(x, y, width, height, rotation, mainStage, world));
             }
         }
     }
@@ -279,6 +295,9 @@ public class LevelScreen extends BaseScreen {
 
         for (DropTarget drop_target : drop_targets)
             drop_target.reset();
+
+        for (BashToy bash_toy : bash_toys)
+            bash_toy.reset();
 
         num_balls_left_label.setText(num_balls_left + "x  ");
         num_balls_left_label.setOrigin(Align.center);

@@ -1,6 +1,5 @@
-package no.sandramoen.libgdx39.actors;
+package no.sandramoen.libgdx39.actors.pinball;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
