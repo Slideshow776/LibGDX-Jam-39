@@ -4,8 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.g2d.CpuSpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
@@ -27,7 +25,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
     protected Stage mainStage;
     protected Stage uiStage;
     protected Table uiTable;
-    protected ShapeRenderer shape_renderer;
+
     private boolean pause;
 
     protected float dtModifier = 1f;
@@ -37,12 +35,10 @@ public abstract class BaseScreen implements Screen, InputProcessor {
     protected boolean isBox2d = true;
     protected boolean isBox2dDebug = true;
 
-    protected CpuSpriteBatch batch;
-
     public BaseScreen() {
-        batch = new CpuSpriteBatch(4000);
+
         mainStage = new Stage(new ExtendViewport(BaseGame.WORLD_WIDTH - 1f, BaseGame.WORLD_HEIGHT - 1f)
-            , batch
+            , BaseGame.batch
         );
         mainStage.getCamera().position.add(0.5f, 0.5f, 0f);
 
@@ -51,8 +47,6 @@ public abstract class BaseScreen implements Screen, InputProcessor {
         uiStage = new Stage();
         uiStage.setViewport(new ScreenViewport());
         uiStage.addActor(uiTable);
-
-        shape_renderer = new ShapeRenderer();
 
         World.setVelocityThreshold(1.0f);
         world = new World(new Vector2(0f, -9.81f), true);
@@ -157,7 +151,6 @@ public abstract class BaseScreen implements Screen, InputProcessor {
 
     @Override
     public void dispose() {
-        shape_renderer.dispose();
         mainStage.dispose();
         uiStage.dispose();
         world.dispose();

@@ -9,8 +9,9 @@ import com.badlogic.gdx.assets.AssetErrorListener;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Pixmap;
-
-import no.sandramoen.libgdx39.screens.gameplay.LevelScreen;
+import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.g2d.CpuSpriteBatch;
+import space.earlygrey.shapedrawer.ShapeDrawer;
 
 
 public abstract class BaseGame extends Game implements AssetErrorListener {
@@ -19,7 +20,8 @@ public abstract class BaseGame extends Game implements AssetErrorListener {
     public static AssetManager assetManager;
 
     // game assets
-    public static LevelScreen levelScreen;
+    public static ShapeDrawer shape_drawer;
+    public static Batch batch;
 
     // game state
     public static Preferences preferences;
@@ -59,6 +61,9 @@ public abstract class BaseGame extends Game implements AssetErrorListener {
         Gdx.input.setInputProcessor(new InputMultiplexer());
         loadGameState();
         new no.sandramoen.libgdx39.utils.AssetLoader();
+        batch = new CpuSpriteBatch(4000);
+        if(shape_drawer == null)
+            shape_drawer = new ShapeDrawer(batch, AssetLoader.textureAtlas.findRegion("whitePixel"));
     }
 
     public static void setActiveScreen(no.sandramoen.libgdx39.utils.BaseScreen screen) {

@@ -56,9 +56,9 @@ public class PolygonObstacle extends BaseActor {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
-        shapeDrawer.setColor(getColor());
-        shapeDrawer.filledPolygon(getBoundaryPolygon());
-        shapeDrawer.setColor(Color.BLACK);
-        shapeDrawer.polygon(getBoundaryPolygon(), 0.05f, JoinType.SMOOTH);
+        BaseGame.shape_drawer.setColor(getColor());
+        BaseGame.shape_drawer.filledPolygon(getBoundaryPolygon());
+        BaseGame.shape_drawer.setColor(Color.BLACK);
+        BaseGame.shape_drawer.polygon(getBoundaryPolygon(), 0.05f, JoinType.SMOOTH);
     }
 }
