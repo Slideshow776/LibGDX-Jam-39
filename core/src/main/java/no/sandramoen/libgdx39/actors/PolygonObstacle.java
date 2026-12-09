@@ -17,7 +17,7 @@ public class PolygonObstacle extends BaseActor {
 
         setBoundaryPolygon(new Polygon(poly.getPolygon().getVertices()));
         setScale(BaseGame.UNIT_SCALE);
-        setDebug(true);
+        setDebug(false);
         stage.addActor(this);
         setColor(poly.getColor());
 
@@ -59,6 +59,6 @@ public class PolygonObstacle extends BaseActor {
         shapeDrawer.setColor(getColor());
         shapeDrawer.filledPolygon(getBoundaryPolygon());
         shapeDrawer.setColor(Color.BLACK);
-        shapeDrawer.polygon(getBoundaryPolygon(), 0.1f, JoinType.POINTY);
+        shapeDrawer.polygon(getBoundaryPolygon(), 0.05f, JoinType.SMOOTH);
     }
 }
