@@ -20,6 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import space.earlygrey.shapedrawer.ShapeDrawer;
 
 public class BaseActor extends Group {
 
@@ -47,6 +48,7 @@ public class BaseActor extends Group {
 
     public final int ID = (ID_COUNTER++ % 9000) + 1000;
     private static final com.badlogic.gdx.graphics.glutils.ShapeRenderer shapeRenderer = new com.badlogic.gdx.graphics.glutils.ShapeRenderer();
+    public static ShapeDrawer shapeDrawer;
 
     public BaseActor(float x, float y, Stage stage) {
         super();
@@ -66,6 +68,9 @@ public class BaseActor extends Group {
 
         boundaryPolygon = null;
         /*setDebug(true);*/
+
+        if(shapeDrawer == null)
+            shapeDrawer = new ShapeDrawer(stage.getBatch(), AssetLoader.textureAtlas.findRegion("whitePixel"));
     }
 
     @Override

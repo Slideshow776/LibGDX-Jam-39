@@ -21,7 +21,7 @@ dependencies {
   api "com.github.tommyettinger:libgdx-texturepacker:$texturePackerOnlyVersion"
   api "com.github.tommyettinger:regexodus:$regExodusVersion"
   api "com.github.tommyettinger:textratypist:$textratypistVersion"
-
+  api "space.earlygrey:shapedrawer:$shapeDrawerVersion"
   api "com.github.tommyettinger.gdx-utils:libgdx-utils:$utilsVersion" // JitPack commits
 
   if(enableGraalNative == 'true') {

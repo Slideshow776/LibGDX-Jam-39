@@ -1,12 +1,14 @@
 package no.sandramoen.libgdx39.actors;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.maps.objects.PolygonMapObject;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
+import space.earlygrey.shapedrawer.JoinType;
 
 public class PolygonObstacle extends BaseActor {
 
@@ -17,6 +19,7 @@ public class PolygonObstacle extends BaseActor {
         setScale(BaseGame.UNIT_SCALE);
         setDebug(true);
         stage.addActor(this);
+        setColor(poly.getColor());
 
         createBody(world);
     }
@@ -49,5 +52,13 @@ public class PolygonObstacle extends BaseActor {
         polyShape.dispose();
 
         return body;
+    }
+
+    @Override
+    public void draw(Batch batch, float parentAlpha) {
+        shapeDrawer.setColor(getColor());
+        shapeDrawer.filledPolygon(getBoundaryPolygon());
+        shapeDrawer.setColor(Color.BLACK);
+        shapeDrawer.polygon(getBoundaryPolygon(), 0.1f, JoinType.POINTY);
     }
 }
