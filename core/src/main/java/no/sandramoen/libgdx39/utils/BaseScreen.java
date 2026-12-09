@@ -33,7 +33,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
     protected Box2DDebugRenderer debugRenderer;
     protected RayHandler rayHandler;
     protected boolean isBox2d = true;
-    protected boolean isBox2dDebug = true;
+    protected boolean isBox2dDebug = false;
 
     public BaseScreen() {
 

@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 
 import no.sandramoen.libgdx39.actors.Ball;
 import no.sandramoen.libgdx39.actors.bumpers.ActiveBumper;
+import no.sandramoen.libgdx39.actors.bumpers.DropTarget;
 import no.sandramoen.libgdx39.actors.bumpers.PassiveBumper;
 
 public class CollisionListener implements ContactListener {
@@ -21,6 +22,7 @@ public class CollisionListener implements ContactListener {
         checkCollidesWithLoseSensor(contact, entityA, entityB);
         checkCollidesPassiveWithBumper(contact, entityA, entityB);
         checkCollidesWithActiveBumper(contact, entityA, entityB);
+        checkCollidesDropTarget(contact, entityA, entityB);
     }
 
 
@@ -93,6 +95,24 @@ public class CollisionListener implements ContactListener {
                 Actions.scaleTo(1f + amount, 1f + amount, duration),
                 Actions.scaleTo(1.0f, 1.0f, duration)
             ));
+        }
+    }
+
+
+    private void checkCollidesDropTarget(Contact contact, String entityA, String entityB) {
+        DropTarget drop_target = null;
+        if (entityA == "ball" && entityB == "drop_target") {
+            if (contact.getFixtureB().isSensor())
+                return;
+            drop_target = (DropTarget) contact.getFixtureB().getBody().getUserData();
+        } else if (entityA == "drop_target" && entityB == "ball") {
+            if (contact.getFixtureA().isSensor())
+                return;
+            drop_target = (DropTarget) contact.getFixtureA().getBody().getUserData();
+        }
+
+        if (drop_target != null) {
+            drop_target.drop_down();
         }
     }
 }
