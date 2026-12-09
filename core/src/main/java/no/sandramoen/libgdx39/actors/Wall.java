@@ -25,7 +25,7 @@ public class Wall extends BaseActor {
         setSize(width, height);
         setOrigin(Align.center);
         setRotation(-rotation);
-        setColor(Color.CORAL);
+        setColor(Color.BLACK);
 
         createBody(world);
     }

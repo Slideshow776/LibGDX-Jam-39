@@ -59,6 +59,6 @@ public class PolygonObstacle extends BaseActor {
         BaseGame.shape_drawer.setColor(getColor());
         BaseGame.shape_drawer.filledPolygon(getBoundaryPolygon());
         BaseGame.shape_drawer.setColor(Color.BLACK);
-        BaseGame.shape_drawer.polygon(getBoundaryPolygon(), 0.05f, JoinType.SMOOTH);
+        BaseGame.shape_drawer.polygon(getBoundaryPolygon(), 0.04f, JoinType.SMOOTH);
     }
 }

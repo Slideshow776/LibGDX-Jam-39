@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="98">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="130">
  <tileset firstgid="1" name="Assets" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="assets.png" width="256" height="256"/>
   <tile id="0">
@@ -67,46 +67,60 @@
     <property name="name" value="lose_sensor"/>
    </properties>
   </object>
-  <object id="54" gid="1" x="35" y="141" width="16" height="5"/>
-  <object id="56" gid="2" x="74" y="141" width="16" height="5"/>
-  <object id="63" x="131" y="151">
-   <polygon points="0,0 0,-132 -3,-132 -3,-1.056 -3,0"/>
+  <object id="54" gid="1" x="42" y="139" width="14" height="4"/>
+  <object id="56" gid="2" x="75" y="139" width="14" height="4"/>
+  <object id="63" x="132" y="151">
+   <polygon points="0,0 0,-132 -1,-132 -1,-1.056 -1,0"/>
   </object>
   <object id="64" x="131" y="151">
    <polygon points="0,0 5,0 5,2 5,4 -3,4 -3,0"/>
   </object>
-  <object id="68" x="136" y="14">
-   <polygon points="0,0 -5,-5 0,-5"/>
-  </object>
-  <object id="76" gid="3" x="65" y="41" width="12" height="11"/>
-  <object id="78" x="128" y="124">
-   <polygon points="0,0 -13,-12.5 0,-25"/>
-  </object>
-  <object id="79" x="90" y="135">
-   <polygon points="0,0 19.72,-16 29,-4"/>
-  </object>
-  <object id="82" x="23.9231" y="119">
-   <polygon points="0,0 27.0769,16 -4.92308,13.5385"/>
-  </object>
-  <object id="83" x="19" y="112">
-   <polygon points="0,0 -10,-13 -10,12"/>
-  </object>
-  <object id="86" gid="4" x="29" y="67" width="6" height="6"/>
-  <object id="87" gid="4" x="97" y="67" width="6" height="6"/>
-  <object id="89" x="96" y="151">
-   <polygon points="0,0 32,-14 32,9 0,9"/>
-  </object>
-  <object id="90" x="40" y="151">
-   <polygon points="0,0 -31,-13 -31,9 0,9"/>
-  </object>
-  <object id="92" gid="9" x="131" y="151" width="5" height="55">
+  <object id="76" gid="3" x="66" y="49" width="10" height="10"/>
+  <object id="86" gid="4" x="29" y="66" width="5" height="5"/>
+  <object id="87" gid="4" x="99" y="66" width="4" height="5"/>
+  <object id="92" gid="9" x="132" y="151" width="4" height="55">
    <properties>
     <property name="name" value="plunger"/>
    </properties>
   </object>
-  <object id="94" gid="10" x="17" y="25" width="6" height="6" rotation="-32"/>
-  <object id="95" gid="10" x="67" y="19" width="6" height="6" rotation="12"/>
-  <object id="96" gid="10" x="114" y="27" width="6" height="6" rotation="45"/>
-  <object id="97" gid="11" x="69" y="88" width="4" height="14"/>
+  <object id="94" gid="10" x="20" y="31" width="4.94016" height="4.3039" rotation="-32"/>
+  <object id="95" gid="10" x="68" y="26" width="4.89074" height="4.96044" rotation="12"/>
+  <object id="96" gid="10" x="115" y="28" width="4.24264" height="4.58579" rotation="45"/>
+  <object id="97" gid="11" x="70" y="85" width="3" height="11"/>
+  <object id="111" gid="9" x="72" y="212" width="1" height="231">
+   <properties>
+    <property name="name" value="no"/>
+   </properties>
+  </object>
+  <object id="112" x="118" y="112">
+   <polygon points="0,0 13,-16 13,13"/>
+  </object>
+  <object id="115" x="90" y="134">
+   <polygon points="0,0 24,-16 34,-6 2,4"/>
+  </object>
+  <object id="116" x="22" y="112">
+   <polygon points="0,0 -13,-16 -13,12"/>
+  </object>
+  <object id="118" x="55" y="134">
+   <polygon points="0,0 -29,-17 -39,-7 -4,5"/>
+  </object>
+  <object id="119" x="131" y="134">
+   <polygon points="0,0 -51,16 -51,19 0,19"/>
+  </object>
+  <object id="120" x="65" y="153">
+   <polygon points="0,0 -56,0 -56,-19 0,-3"/>
+  </object>
+  <object id="122" x="13" y="9">
+   <polygon points="0,0 -4,4 -4,0"/>
+  </object>
+  <object id="123" x="131" y="9">
+   <polygon points="0,0 5,4 5,0"/>
+  </object>
+  <object id="127" x="131" y="96">
+   <polygon points="0,0 -3,-16 -8,-20 0,-32"/>
+  </object>
+  <object id="129" x="12" y="80">
+   <polygon points="0,0 -3,16 -3,-16 5,-4"/>
+  </object>
  </objectgroup>
 </map>

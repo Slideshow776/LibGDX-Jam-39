@@ -21,7 +21,7 @@ public class Ball extends BaseActor {
     public boolean is_collidable;
     public boolean is_in_plunger = true;
     public Body body;
-    public float diameter = 0.25f;
+    public float diameter = 0.2f;
 
 
     public Ball(float x, float y, Stage stage, World world) {
@@ -30,7 +30,7 @@ public class Ball extends BaseActor {
         loadImage("32_circle");
         setSize(diameter, diameter);
         setOrigin(Align.center);
-        setColor(Color.BLACK);
+        setColor(Color.MAGENTA);
 
         body = createBody(world);
         //body.setBullet(true);

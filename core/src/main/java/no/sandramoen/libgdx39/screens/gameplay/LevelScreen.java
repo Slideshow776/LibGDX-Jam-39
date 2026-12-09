@@ -89,7 +89,7 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("plunger");
         _initializeMapActors("drop_target");
         _initializeMapActors("bash_toy");
-        ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.8f, 4.25f);
+        ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.7f, 4.25f);
         ball = new Ball(ball_starting_position.x, ball_starting_position.y, mainStage, world);
 
         polygon_obstacles = new Array<>();
