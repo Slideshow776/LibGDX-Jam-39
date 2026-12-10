@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.scenes.scene2d.utils.UIUtils;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.textra.TextraLabel;
@@ -148,9 +149,9 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public boolean keyDown(int keycode) {
-        if (keycode == Keys.ESCAPE || keycode == Keys.Q) {
+        if (keycode == Keys.ESCAPE || (UIUtils.shift() && keycode == Keys.Q)) {
             Gdx.app.exit();
-        } else if (keycode == Keys.R) {
+        } else if (UIUtils.shift() && keycode == Keys.R) {
             dispose();
             BaseGame.setActiveScreen(new LevelScreen());
         } else if (keycode == Keys.F1) {
@@ -161,20 +162,20 @@ public class LevelScreen extends BaseScreen {
             System.out.println("toggleDebug(uiStage)");
         }
 
-        if (keycode == Keys.CONTROL_LEFT) {
+        if (keycode == Keys.CONTROL_LEFT || keycode == Keys.LEFT || keycode == Keys.A) {
             if (!is_flippers_disabled)
                 for (LeftFlipper flipper : left_flippers)
                     flipper.activate();
         }
-        if (keycode == Keys.CONTROL_RIGHT) {
+        if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.RIGHT || keycode == Keys.D) {
             if (!is_flippers_disabled)
                 for (RightFlipper flipper : right_flippers)
                     flipper.activate();
         }
-        if (keycode == Keys.SPACE) {
+        if (keycode == Keys.SPACE || keycode == Keys.DOWN || keycode == Keys.S) {
             plunger.press();
         }
-        if (keycode == Keys.ENTER) { // slap save
+        if (keycode == Keys.ENTER || keycode == Keys.UP || keycode == Keys.W) { // slap save
             slap_level += 1;
             ball.body.applyLinearImpulse(
                 MathUtils.random(-0.2f, 0.2f),
@@ -203,15 +204,15 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public boolean keyUp(int keycode) {
-        if (keycode == Keys.CONTROL_LEFT) {
+        if (keycode == Keys.CONTROL_LEFT || keycode == Keys.LEFT || keycode == Keys.A) {
             for (LeftFlipper flipper : left_flippers)
                 flipper.deactivate();
         }
-        if (keycode == Keys.CONTROL_RIGHT) {
+        if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.RIGHT || keycode == Keys.D) {
             for (RightFlipper flipper : right_flippers)
                 flipper.deactivate();
         }
-        if (keycode == Keys.SPACE) {
+        if (keycode == Keys.SPACE || keycode == Keys.DOWN || keycode == Keys.S) {
             plunger.release();
         }
         return super.keyUp(keycode);
