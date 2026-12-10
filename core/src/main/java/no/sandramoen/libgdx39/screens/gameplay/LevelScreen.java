@@ -13,13 +13,12 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Container;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
-import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.UIUtils;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.textra.TextraLabel;
-
+import com.github.tommyettinger.textra.TypingConfig;
+import com.github.tommyettinger.textra.TypingLabel;
 import no.sandramoen.libgdx39.actors.*;
 import no.sandramoen.libgdx39.actors.pinball.Ball;
 import no.sandramoen.libgdx39.actors.pinball.BashToy;
@@ -42,7 +41,7 @@ public class LevelScreen extends BaseScreen {
     private TiledMapActor tilemap;
 
     private TextraLabel score_label;
-    private TextraLabel slap_label;
+    private TypingLabel slap_label;
     private Stack slap_stack;
     private TextraLabel num_balls_left_label;
 
@@ -144,14 +143,17 @@ public class LevelScreen extends BaseScreen {
 
         // slap label
         if (slap_level == 0 && !is_flippers_disabled) {
-            slap_stack.setVisible(false);
+            slap_stack.addAction(Actions.alpha(0f, 0.25f));
         } else if (slap_level > TILT_LEVEL) {
-            slap_label.setText("Tilt!");
-            slap_stack.setVisible(true);
+            slap_label.setText("{CROWD=25;3}[dark richer red]TILT!!!{ENDCROWD}");
+            slap_label.skipToTheEnd();
+            slap_stack.addAction(Actions.alpha(1f, 0.75f));
             is_flippers_disabled = true;
         } else if (slap_level > 1 && !is_flippers_disabled){
-            slap_label.setText("Danger!");
-            slap_stack.setVisible(true);
+            slap_label.setText("{SHAKE=1;3}[rich red orange]DANGER!{ENDSHAKE}");
+            slap_label.skipToTheEnd();
+            slap_stack.getColor().a = 0;
+            slap_stack.addAction(Actions.alpha(1f, 0.75f));
         }
     }
 
@@ -185,7 +187,7 @@ public class LevelScreen extends BaseScreen {
             plunger.press();
         }
         if (keycode == Keys.ENTER || keycode == Keys.UP || keycode == Keys.W) { // slap save
-            slap_level += 1;
+            slap_level++;
             ball.body.applyLinearImpulse(
                 MathUtils.random(-0.2f, 0.2f),
                 0f,
@@ -202,7 +204,7 @@ public class LevelScreen extends BaseScreen {
                     _reset_camera_position();
                 }),
                 Actions.delay(0.5f),
-                Actions.run(() -> slap_level = 0)
+                Actions.run(() -> slap_level--)
             ));
 
         }
@@ -245,8 +247,10 @@ public class LevelScreen extends BaseScreen {
 
 
     private void _game_over() {
-        slap_stack.setVisible(true);
-        slap_label.setText("GAME OVER!");
+        slap_stack.getColor().a = 0;
+        slap_stack.addAction(Actions.alpha(1f, 2f));
+
+        slap_label.setText("[gray]GAME OVER![]");
 
         /*mainStage.addAction(Actions.sequence(
             Actions.delay(0.5f),
@@ -324,14 +328,14 @@ public class LevelScreen extends BaseScreen {
         score_label = new TextraLabel("", AssetLoader.getLabelStyle("Play-Bold59white"));
         score_label.setColor(new Color(Color.valueOf("#5a7598")));
 
-        slap_label = new TextraLabel("Danger!", AssetLoader.getLabelStyle("Play-Bold59white"));
+        slap_label = new TypingLabel("!!!", AssetLoader.getLabelStyle("Play-Bold59white"));
         slap_label.setColor(new Color(Color.valueOf("#f5f9ff")));
-        slap_label.setAlignment(Align.center);
+        slap_label.setFillParent(true);
         Image bg = new Image(AssetLoader.textureAtlas.findRegion("whitePixel"));
         bg.setColor(new Color(Color.valueOf("#120524c0")));
         bg.setFillParent(true);
         slap_stack = new Stack(bg, new Container<>(slap_label).padBottom(10));
-
+        slap_stack.getColor().a = 0;
 
         num_balls_left_label = new TextraLabel("3x  ", AssetLoader.getLabelStyle("Play-Bold20white"));
         num_balls_left_label.setColor(new Color(Color.valueOf("#5a7598")));
@@ -347,7 +351,7 @@ public class LevelScreen extends BaseScreen {
             .top()
             .row();
         ;
-        uiTable.add(slap_stack).fillX().height(slap_label.getHeight() + 40)
+        uiTable.add(slap_stack).fillX().height(slap_label.layout.getHeight() + 40)
             .top()
             .row();
         ;
