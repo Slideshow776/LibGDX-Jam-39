@@ -30,7 +30,7 @@ public class DropTarget extends BaseActor {
         setSize(width, height);
         setOrigin(Align.center);
         setRotation(rotation);
-        setColor(Color.GOLD);
+        setColor(new Color(Color.valueOf("#e0aa07")));
 
         body = createBody(world);
     }
@@ -46,7 +46,7 @@ public class DropTarget extends BaseActor {
             Actions.scaleTo(1.0f, 1.0f, duration)
         ));
 
-        setColor(Color.DARK_GRAY);
+        setColor(new Color(Color.valueOf("#59422f")));
         for (Fixture fixture : body.getFixtureList()) {
             fixture.setSensor(true);
         }
@@ -55,7 +55,7 @@ public class DropTarget extends BaseActor {
 
     public void reset() {
         score = 0;
-        setColor(Color.GOLD);
+        setColor(new Color(Color.valueOf("#e0aa07")));
         for (Fixture fixture : body.getFixtureList()) {
             fixture.setSensor(false);
         }

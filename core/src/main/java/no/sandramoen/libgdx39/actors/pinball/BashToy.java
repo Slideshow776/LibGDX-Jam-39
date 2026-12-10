@@ -30,7 +30,7 @@ public class BashToy extends BaseActor {
         setSize(width, height);
         setOrigin(Align.center);
         setRotation(rotation);
-        setColor(Color.GREEN);
+        setColor(new Color(Color.valueOf("#833c27")));
 
         body = createBody(world);
     }

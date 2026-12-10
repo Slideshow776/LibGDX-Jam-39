@@ -2,13 +2,13 @@ package no.sandramoen.libgdx39.screens.gameplay;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.utils.UIUtils;
 import com.badlogic.gdx.utils.Align;
@@ -70,10 +70,13 @@ public class LevelScreen extends BaseScreen {
         // audio
 
         // background
-        /*overlay = new Background("whitePixel", uiStage);
+        overlay = new Background("whitePixel", uiStage);
         overlay.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         overlay.setColor(Color.BLACK);
-        overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));*/
+        overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));
+
+        Background background = new Background("whitePixel", mainStage);
+        background.setColor(new Color(Color.valueOf("#17082c")));
 
         // actors
         left_flippers = new Array<LeftFlipper>();
@@ -313,8 +316,16 @@ public class LevelScreen extends BaseScreen {
 
     private void _initialize_gui() {
         score_label = new TextraLabel("", AssetLoader.getLabelStyle("Play-Bold59white"));
+        score_label.setColor(new Color(Color.valueOf("#5a7598")));
+
         slap_label = new TextraLabel("Danger!", AssetLoader.getLabelStyle("Play-Bold59white"));
+        slap_label.setColor(new Color(Color.valueOf("#f5f9ff")));
+        Background temp = new Background("whitePixel", uiStage);
+        temp.setColor(new Color(Color.valueOf("#17082c")));
+        temp.getColor().a = 0.5f;
+
         num_balls_left_label = new TextraLabel("3x  ", AssetLoader.getLabelStyle("Play-Bold20white"));
+        num_balls_left_label.setColor(new Color(Color.valueOf("#5a7598")));
         //num_balls_left_label.setScale(0.5f);
 
         // ui setup

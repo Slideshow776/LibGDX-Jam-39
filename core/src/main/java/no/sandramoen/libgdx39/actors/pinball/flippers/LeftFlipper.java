@@ -34,7 +34,7 @@ public class LeftFlipper extends BaseActor {
         setSize(width, height);
         setOrigin(Align.left);
         setRotation(rotation);
-        setColor(Color.PINK);
+        setColor(new Color(Color.valueOf("#5a7598")));
 
         // bodies
         body = createBody(world);

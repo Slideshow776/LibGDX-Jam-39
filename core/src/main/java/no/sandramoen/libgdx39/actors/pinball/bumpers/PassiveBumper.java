@@ -24,7 +24,7 @@ public class PassiveBumper extends BaseActor {
         loadImage("32_circle");
         setSize(diameter, diameter);
         setOrigin(Align.center);
-        setColor(Color.CYAN);
+        setColor(new Color(Color.valueOf("#766047")));
 
         createBody(world);
     }

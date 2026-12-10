@@ -34,8 +34,7 @@ public class Plunger extends BaseActor {
         loadImage("whitePixel");
         setSize(width, height);
         setOrigin(Align.center);
-        setColor(Color.YELLOW);
-        getColor().a = 0.25f;
+        setColor(new Color(Color.valueOf("#3e3785")));
 
         original_y = y;
 

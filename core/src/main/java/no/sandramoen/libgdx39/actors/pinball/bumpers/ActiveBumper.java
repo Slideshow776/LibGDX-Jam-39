@@ -24,7 +24,7 @@ public class ActiveBumper extends BaseActor {
         loadImage("32_circle");
         setSize(diameter, diameter);
         setOrigin(Align.center);
-        setColor(Color.RED);
+        setColor(new Color(Color.valueOf("#aa8f72")));
 
         createBody(world);
     }

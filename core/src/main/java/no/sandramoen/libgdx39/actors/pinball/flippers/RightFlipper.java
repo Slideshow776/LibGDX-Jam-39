@@ -35,7 +35,7 @@ public class RightFlipper extends BaseActor {
         setSize(width, height);
         setOrigin(Align.right);
         setRotation(-rotation);
-        setColor(Color.PINK);
+        setColor(new Color(Color.valueOf("#5a7598")));
 
 
         // bodies

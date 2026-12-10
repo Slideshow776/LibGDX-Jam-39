@@ -30,7 +30,7 @@ public class Ball extends BaseActor {
         loadImage("32_circle");
         setSize(diameter, diameter);
         setOrigin(Align.center);
-        setColor(Color.MAGENTA);
+        setColor(new Color(Color.valueOf("#f5f9ff")));
 
         body = createBody(world);
         //body.setBullet(true);

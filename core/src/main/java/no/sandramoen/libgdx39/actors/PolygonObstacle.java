@@ -12,6 +12,8 @@ import space.earlygrey.shapedrawer.JoinType;
 
 public class PolygonObstacle extends BaseActor {
 
+    Color purple_ish = new Color(Color.valueOf("#3e3785"));
+
     public PolygonObstacle(Stage stage, PolygonMapObject poly, World world) {
         super(poly.getPolygon().getX() * BaseGame.UNIT_SCALE, poly.getPolygon().getY() * BaseGame.UNIT_SCALE, stage);
 
@@ -19,7 +21,7 @@ public class PolygonObstacle extends BaseActor {
         setScale(BaseGame.UNIT_SCALE);
         setDebug(false);
         stage.addActor(this);
-        setColor(poly.getColor());
+        setColor(purple_ish);
 
         createBody(world);
     }
@@ -58,7 +60,7 @@ public class PolygonObstacle extends BaseActor {
     public void draw(Batch batch, float parentAlpha) {
         BaseGame.shape_drawer.setColor(getColor());
         BaseGame.shape_drawer.filledPolygon(getBoundaryPolygon());
-        BaseGame.shape_drawer.setColor(Color.BLACK);
+        BaseGame.shape_drawer.setColor(purple_ish);
         BaseGame.shape_drawer.polygon(getBoundaryPolygon(), 0.04f, JoinType.SMOOTH);
     }
 }
