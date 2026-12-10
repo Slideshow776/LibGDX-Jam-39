@@ -7,6 +7,7 @@ import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.assets.AssetDescriptor;
 import com.badlogic.gdx.assets.AssetErrorListener;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -41,6 +42,17 @@ public abstract class BaseGame extends Game implements AssetErrorListener {
     public static final float MOVEMENT_THRESHOLD = 0.4f;
     public static final boolean DISABLE_RANDOM = false; // Should be true only when testing the fully-fixed state.
     public static float unitScale = 1f;
+
+    // palette
+    public static final Color red = new Color(Color.valueOf("#833c27"));
+    public static final Color yellow = new Color(Color.valueOf("#e0aa07"));
+    public static final Color light_brown = new Color(Color.valueOf("#aa8f72"));
+    public static final Color brown = new Color(Color.valueOf("#766047"));
+    public static final Color dark_brown = new Color(Color.valueOf("#59422f"));
+    public static final Color black = new Color(Color.valueOf("#17082c"));
+    public static final Color dark_blue = new Color(Color.valueOf("#3e3785"));
+    public static final Color light_blue = new Color(Color.valueOf("#5a7598"));
+    public static final Color white = new Color(Color.valueOf("#f5f9ff"));
 
     /**
      * Single point of configuration to enable all debug drawing.

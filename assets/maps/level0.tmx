@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="132">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="134">
  <tileset firstgid="1" name="Assets" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="assets.png" width="256" height="256"/>
   <tile id="0">
@@ -115,10 +115,10 @@
    <polygon points="0,0 5,4 5,0"/>
   </object>
   <object id="127" x="131" y="96">
-   <polygon points="0,0 -3,-16 -8,-20 0,-32"/>
+   <polygon points="0,0 -3.75,-16 -10,-20 0,-32"/>
   </object>
-  <object id="129" x="12" y="80">
-   <polygon points="0,0 -3,16 -3,-16 5,-4"/>
+  <object id="129" x="12.75" y="80">
+   <polygon points="0,0 -3.75,16 -3.75,-16 6.25,-4"/>
   </object>
   <object id="130" gid="10" x="117" y="33" width="6.30495" height="4.94975" rotation="45"/>
   <object id="131" gid="10" x="18" y="33" width="6.36396" height="4.94975" rotation="-45"/>

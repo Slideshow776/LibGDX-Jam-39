@@ -80,6 +80,7 @@ public class LevelScreen extends BaseScreen {
         overlay.setColor(Color.BLACK);
         overlay.addAction(Actions.sequence(Actions.fadeOut(0.25f)));
 
+
         Background background = new Background("whitePixel", mainStage);
         background.setColor(new Color(Color.valueOf("#17082c")));
 
@@ -106,6 +107,15 @@ public class LevelScreen extends BaseScreen {
         for (PolygonMapObject pmo: mapPolyList) {
             polygon_obstacles.add(new PolygonObstacle(mainStage, pmo, world));
         }
+
+
+        Background vignette = new Background("720_circle_inverted", mainStage);
+        float size = 11f;
+        vignette.setSize(size, size);
+        vignette.centerAtPosition(BaseGame.WORLD_WIDTH / 2, BaseGame.WORLD_HEIGHT / 2 + 0.0f);
+        vignette.setColor(Color.BLACK);
+        vignette.getColor().a = 0.75f;
+
         // gui
         _initialize_gui();
         _original_camera_position = new Vector3(mainStage.getCamera().position);
