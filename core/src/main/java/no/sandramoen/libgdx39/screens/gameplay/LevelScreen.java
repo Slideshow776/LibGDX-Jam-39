@@ -155,12 +155,12 @@ public class LevelScreen extends BaseScreen {
         if (slap_level == 0 && !is_flippers_disabled) {
             slap_stack.addAction(Actions.alpha(0f, 0.25f));
         } else if (slap_level > TILT_LEVEL) {
-            slap_label.setText("{CROWD=25;3}[dark richer red]TILT!!!{ENDCROWD}");
+            slap_label.setText("{CROWD=25;3}[#833c27]TILT!!!{ENDCROWD}");
             slap_label.skipToTheEnd();
             slap_stack.addAction(Actions.alpha(1f, 0.75f));
             is_flippers_disabled = true;
         } else if (slap_level > 1 && !is_flippers_disabled){
-            slap_label.setText("{SHAKE=1;3}[rich red orange]DANGER!{ENDSHAKE}");
+            slap_label.setText("{SHAKE=1;3}[#e0aa07]DANGER!{ENDSHAKE}");
             slap_label.skipToTheEnd();
             slap_stack.getColor().a = 0;
             slap_stack.addAction(Actions.alpha(1f, 0.75f));
@@ -260,7 +260,7 @@ public class LevelScreen extends BaseScreen {
         slap_stack.getColor().a = 0;
         slap_stack.addAction(Actions.alpha(1f, 2f));
 
-        slap_label.setText("[gray]GAME OVER![]");
+        slap_label.setText("[#766047]GAME OVER![]");
 
         /*mainStage.addAction(Actions.sequence(
             Actions.delay(0.5f),
