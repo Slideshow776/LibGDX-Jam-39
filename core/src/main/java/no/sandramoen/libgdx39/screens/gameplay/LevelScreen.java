@@ -341,6 +341,7 @@ public class LevelScreen extends BaseScreen {
         slap_label = new TypingLabel("!!!", AssetLoader.getLabelStyle("Play-Bold59white"));
         slap_label.setColor(new Color(Color.valueOf("#f5f9ff")));
         slap_label.setFillParent(true);
+        slap_label.setAlignment(Align.bottomLeft);
         Image bg = new Image(AssetLoader.textureAtlas.findRegion("whitePixel"));
         bg.setColor(new Color(Color.valueOf("#120524c0")));
         bg.setFillParent(true);
