@@ -87,7 +87,7 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("right_flipper");
         _initializeMapActors("passive_bumper");
         _initializeMapActors("active_bumper");
-        _initializeMapActors("plunger");
+        //_initializeMapActors("plunger");
         _initializeMapActors("drop_target");
         _initializeMapActors("bash_toy");
         ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.7f, 4.25f);
@@ -319,7 +319,7 @@ public class LevelScreen extends BaseScreen {
 
         // ui setup
         uiTable.defaults()
-            .padTop(Gdx.graphics.getHeight() * .02f)
+            //.padTop(Gdx.graphics.getHeight() * .0f)
             .expand()
         ;
 
