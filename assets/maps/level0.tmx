@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="130">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="132">
  <tileset firstgid="1" name="Assets" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="assets.png" width="256" height="256"/>
   <tile id="0">
@@ -83,9 +83,7 @@
     <property name="name" value="plunger"/>
    </properties>
   </object>
-  <object id="94" gid="10" x="20" y="31" width="4.94016" height="4.3039" rotation="-32"/>
-  <object id="95" gid="10" x="68" y="26" width="4.89074" height="4.96044" rotation="12"/>
-  <object id="96" gid="10" x="115" y="28" width="4.24264" height="4.58579" rotation="45"/>
+  <object id="95" gid="10" x="70" y="29" width="4.89074" height="7"/>
   <object id="97" gid="11" x="70" y="85" width="3" height="11"/>
   <object id="111" gid="9" x="72" y="212" width="1" height="231">
    <properties>
@@ -122,5 +120,7 @@
   <object id="129" x="12" y="80">
    <polygon points="0,0 -3,16 -3,-16 5,-4"/>
   </object>
+  <object id="130" gid="10" x="117" y="33" width="6.30495" height="4.94975" rotation="45"/>
+  <object id="131" gid="10" x="18" y="33" width="6.36396" height="4.94975" rotation="-45"/>
  </objectgroup>
 </map>
