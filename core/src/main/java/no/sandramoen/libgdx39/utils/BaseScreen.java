@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
@@ -87,7 +88,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
             update(delta * dtModifier);
         }
 
-        ScreenUtils.clear(0.1f, 0.4f, 0.4f, 1f);
+        ScreenUtils.clear(0.0902f, 0.0314f, 0.1725f, 1f);
 
         mainStage.getViewport().apply();
         mainStage.draw();
