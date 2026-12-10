@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.scenes.scene2d.ui.Container;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
@@ -329,7 +330,7 @@ public class LevelScreen extends BaseScreen {
         Image bg = new Image(AssetLoader.textureAtlas.findRegion("whitePixel"));
         bg.setColor(new Color(Color.valueOf("#120524c0")));
         bg.setFillParent(true);
-        slap_stack = new Stack(bg, slap_label);
+        slap_stack = new Stack(bg, new Container<>(slap_label).padBottom(10));
 
 
         num_balls_left_label = new TextraLabel("3x  ", AssetLoader.getLabelStyle("Play-Bold20white"));
@@ -346,7 +347,7 @@ public class LevelScreen extends BaseScreen {
             .top()
             .row();
         ;
-        uiTable.add(slap_stack).fillX().center().height(slap_label.getHeight())
+        uiTable.add(slap_stack).fillX().height(slap_label.getHeight() + 40)
             .top()
             .row();
         ;
