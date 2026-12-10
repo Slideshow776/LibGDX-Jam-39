@@ -33,6 +33,7 @@ public class Ball extends BaseActor {
         setColor(new Color(Color.valueOf("#f5f9ff")));
 
         body = createBody(world);
+        body.setBullet(true);
         //body.setBullet(true);
         addAction(Actions.sequence(
             Actions.delay(1f),

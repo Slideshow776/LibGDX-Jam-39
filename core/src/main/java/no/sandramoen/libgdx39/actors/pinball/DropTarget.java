@@ -12,12 +12,15 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Align;
 
+import no.sandramoen.libgdx39.actors.particles.ParticleActor;
+import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
 public class DropTarget extends BaseActor {
     public int score = 0;
     public final int SCORE = 50;
+    public boolean is_dropped = false;
 
 
     private Body body;
@@ -37,6 +40,10 @@ public class DropTarget extends BaseActor {
 
 
     public void drop_down() {
+        if (is_dropped)
+            return;
+
+        is_dropped = true;
         score = SCORE;
         float amount = 0.8f;
         float duration = .1f;
@@ -51,10 +58,19 @@ public class DropTarget extends BaseActor {
             fixture.setSensor(true);
         }
 
+        ParticleActor effect = new ParticleActor("effects/effect_burst.p");
+        effect.setPosition(getWidth() / 2, getHeight() / 2);
+        effect.setScale(0.0015f);
+        addActor(effect);
+        //effect.setZIndex(0);
+        effect.start();
+
+        AssetLoader.shevron_sounds.random().play(BaseGame.soundVolume, MathUtils.random(0.9f, 1.1f), 0f);
     }
 
     public void reset() {
         score = 0;
+        is_dropped = false;
         setColor(new Color(Color.valueOf("#e0aa07")));
         for (Fixture fixture : body.getFixtureList()) {
             fixture.setSensor(false);

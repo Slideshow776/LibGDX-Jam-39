@@ -17,9 +17,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.UIUtils;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.textra.TextraLabel;
-import com.github.tommyettinger.textra.TypingConfig;
 import com.github.tommyettinger.textra.TypingLabel;
 import no.sandramoen.libgdx39.actors.*;
+import no.sandramoen.libgdx39.actors.particles.ParticleActor;
 import no.sandramoen.libgdx39.actors.pinball.Ball;
 import no.sandramoen.libgdx39.actors.pinball.BashToy;
 import no.sandramoen.libgdx39.actors.pinball.LoseSensor;
@@ -33,6 +33,7 @@ import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 import no.sandramoen.libgdx39.utils.BaseScreen;
+import no.sandramoen.libgdx39.utils.GameUtils;
 
 import java.util.ArrayList;
 
@@ -60,6 +61,9 @@ public class LevelScreen extends BaseScreen {
     private int slap_level;
     private Plunger plunger;
     private boolean is_flippers_disabled = false;
+    private boolean is_tilted = false;
+    private boolean is_game_over = false;
+    private boolean is_win = false;
     private final int TILT_LEVEL = 5;
     private int num_balls_left = 3;
     private Vector2 ball_starting_position;
@@ -73,6 +77,9 @@ public class LevelScreen extends BaseScreen {
         tilemap = new TiledMapActor(AssetLoader.level0, mainStage);
 
         // audio
+        GameUtils.playLoopingMusic(AssetLoader.ambient_loop, BaseGame.musicVolume * 0.5f);
+        GameUtils.playLoopingMusic(AssetLoader.level_music, BaseGame.musicVolume);
+        AssetLoader.teleport_sounds.random().play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
 
         // background
         overlay = new Background("whitePixel", uiStage);
@@ -101,6 +108,8 @@ public class LevelScreen extends BaseScreen {
         _initializeMapActors("bash_toy");
         ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.7f, 4.25f);
         ball = new Ball(ball_starting_position.x, ball_starting_position.y, mainStage, world);
+
+
 
         polygon_obstacles = new Array<>();
         ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
@@ -141,10 +150,16 @@ public class LevelScreen extends BaseScreen {
             score += bumper.score;
             bumper.score = 0;
         }
-        for (DropTarget target : drop_targets){
+
+        int num_targets_dropped = 0;
+        for (DropTarget target : drop_targets) {
             score += target.score;
             target.score = 0;
+            if (target.is_dropped)
+                num_targets_dropped++;
         }
+        if (num_targets_dropped >= drop_targets.size)
+            _set_win();
         for (BashToy toy : bash_toys){
             score += toy.score;
             toy.score = 0;
@@ -154,12 +169,19 @@ public class LevelScreen extends BaseScreen {
         // slap label
         if (slap_level == 0 && !is_flippers_disabled) {
             slap_stack.addAction(Actions.alpha(0f, 0.25f));
-        } else if (slap_level > TILT_LEVEL) {
+        } else if (slap_level > TILT_LEVEL && !is_tilted) {
             slap_label.setText("{CROWD=25;3}[#833c27]TILT!!!{ENDCROWD}");
             slap_label.skipToTheEnd();
             slap_stack.addAction(Actions.alpha(1f, 0.75f));
             is_flippers_disabled = true;
+            is_tilted = true;
+            AssetLoader.self_destruct_sound.play(BaseGame.soundVolume, MathUtils.random(0.9f, 1.1f), 0f);
+            AssetLoader.level_music.pause();
         } else if (slap_level > 1 && !is_flippers_disabled){
+            if (!AssetLoader.off_world_alarm.isPlaying()) {
+                AssetLoader.off_world_alarm.setVolume(BaseGame.soundVolume);
+                AssetLoader.off_world_alarm.play();
+            }
             slap_label.setText("{SHAKE=1;3}[#e0aa07]DANGER!{ENDSHAKE}");
             slap_label.skipToTheEnd();
             slap_stack.getColor().a = 0;
@@ -185,16 +207,21 @@ public class LevelScreen extends BaseScreen {
 
         if (keycode == Keys.CONTROL_LEFT || keycode == Keys.LEFT || keycode == Keys.A) {
             if (!is_flippers_disabled)
-                for (LeftFlipper flipper : left_flippers)
+                for (LeftFlipper flipper : left_flippers) {
                     flipper.activate();
+                    AssetLoader.door_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1f), 0f);
+                }
         }
         if (keycode == Keys.CONTROL_RIGHT || keycode == Keys.RIGHT || keycode == Keys.D) {
             if (!is_flippers_disabled)
-                for (RightFlipper flipper : right_flippers)
+                for (RightFlipper flipper : right_flippers) {
                     flipper.activate();
+                    AssetLoader.door_sound.play(BaseGame.soundVolume, MathUtils.random(1f, 1.2f), 0f);
+                }
         }
         if (keycode == Keys.SPACE || keycode == Keys.DOWN || keycode == Keys.S) {
             plunger.press();
+            AssetLoader.dexgun_charge_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
         }
         if (keycode == Keys.ENTER || keycode == Keys.UP || keycode == Keys.W) { // slap save
             slap_level++;
@@ -235,6 +262,15 @@ public class LevelScreen extends BaseScreen {
         }
         if (keycode == Keys.SPACE || keycode == Keys.DOWN || keycode == Keys.S) {
             plunger.release();
+            AssetLoader.dexgun_charge_sound.stop();
+            AssetLoader.dex_gun_sounds.random().play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
+            ball.isShakyCam = true;
+            ball.addAction(Actions.sequence(
+                Actions.delay(0.5f),
+                Actions.run(() -> {
+                    ball.isShakyCam = false;
+                    _reset_camera_position();
+            })));
         }
         return super.keyUp(keycode);
     }
@@ -253,19 +289,6 @@ public class LevelScreen extends BaseScreen {
     private void _reset_camera_position() {
         mainStage.getCamera().position.x = _original_camera_position.x;
         mainStage.getCamera().position.y = _original_camera_position.y;
-    }
-
-
-    private void _game_over() {
-        slap_stack.getColor().a = 0;
-        slap_stack.addAction(Actions.alpha(1f, 2f));
-
-        slap_label.setText("[#766047]GAME OVER![]");
-
-        /*mainStage.addAction(Actions.sequence(
-            Actions.delay(0.5f),
-            Actions.run(() -> BaseGame.setActiveScreen(new LevelScreen()))
-        ));*/
     }
 
 
@@ -316,12 +339,28 @@ public class LevelScreen extends BaseScreen {
         num_balls_left--;
         ball.is_lost = false;
         is_flippers_disabled = false;
+        is_tilted = false;
+        is_game_over = false;
+        AssetLoader.iris_hit_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
+        mainStage.addAction(Actions.sequence(
+            Actions.delay(0.5f),
+            Actions.run(() -> AssetLoader.teleport_sounds.random().play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f))
+        ));
+
+        AssetLoader.level_music.play();
 
         for (DropTarget drop_target : drop_targets)
             drop_target.reset();
 
         for (BashToy bash_toy : bash_toys)
             bash_toy.reset();
+
+        ParticleActor effect = new ParticleActor("effects/effect_burst.p");
+        effect.setPosition(ball.diameter / 2, ball.diameter / 2);
+        effect.setScale(0.0015f);
+        mainStage.addActor(effect);
+        //effect.setZIndex(0);
+        effect.start();
 
         num_balls_left_label.setText(num_balls_left + "x  ");
         num_balls_left_label.setOrigin(Align.center);
@@ -331,6 +370,34 @@ public class LevelScreen extends BaseScreen {
             Actions.scaleTo(1.0f, 1.0f, 0.125f),
             Actions.run(() -> ball.setPosition(new Vector2(ball_starting_position.x, ball_starting_position.y)))
         ));
+    }
+
+
+    private void _game_over() {
+        if (is_game_over)
+            return;
+        is_game_over = true;
+
+        AssetLoader.iris_hit_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
+        AssetLoader.dial_fail_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
+        slap_stack.getColor().a = 0;
+        slap_stack.addAction(Actions.alpha(1f, 2f));
+
+        slap_label.setText("[#766047]GAME OVER![]");
+
+        /*mainStage.addAction(Actions.sequence(
+            Actions.delay(0.5f),
+            Actions.run(() -> BaseGame.setActiveScreen(new LevelScreen()))
+        ));*/
+    }
+
+    private void _set_win() {
+        if (is_win)
+            return;
+
+        is_win = true;
+        System.out.println("A winner is you!");
+        AssetLoader.gate_open_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
     }
 
 

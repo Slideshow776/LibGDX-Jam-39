@@ -1,11 +1,13 @@
 package no.sandramoen.libgdx39.utils;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.Contact;
 import com.badlogic.gdx.physics.box2d.ContactImpulse;
 import com.badlogic.gdx.physics.box2d.ContactListener;
 import com.badlogic.gdx.physics.box2d.Manifold;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 
+import no.sandramoen.libgdx39.actors.particles.ParticleActor;
 import no.sandramoen.libgdx39.actors.pinball.Ball;
 import no.sandramoen.libgdx39.actors.pinball.BashToy;
 import no.sandramoen.libgdx39.actors.pinball.bumpers.ActiveBumper;
@@ -20,6 +22,7 @@ public class CollisionListener implements ContactListener {
         String entityA = contact.getFixtureA().getUserData().toString();
         String entityB = contact.getFixtureB().getUserData().toString();
 
+        checkBallCollides(contact, entityA, entityB);
         checkCollidesWithLoseSensor(contact, entityA, entityB);
         checkCollidesPassiveWithBumper(contact, entityA, entityB);
         checkCollidesWithActiveBumper(contact, entityA, entityB);
@@ -50,6 +53,26 @@ public class CollisionListener implements ContactListener {
     public void postSolve(Contact contact, ContactImpulse impulse) {}
 
 
+    private void checkBallCollides(Contact contact, String entityA, String entityB) {
+        Ball ball = null;
+        if (entityA == "ball")
+            ball = (Ball) contact.getFixtureA().getBody().getUserData();
+        else if (entityB == "ball")
+            ball = (Ball) contact.getFixtureB().getBody().getUserData();
+
+        if (ball != null) {
+            AssetLoader.button_sounds.random().play(BaseGame.soundVolume * 0.5f, MathUtils.random(0.8f, 1.2f), 0f);
+
+            ParticleActor effect = new ParticleActor("effects/effect_burst.p");
+            effect.setScale(0.0015f);
+            ball.getParent().addActor(effect);
+            effect.setPosition(ball.getX() + ball.diameter / 2, ball.getY() + ball.diameter / 2);
+            //effect.setZIndex(0);
+            effect.start();
+        }
+    }
+
+
     private void checkCollidesWithLoseSensor(Contact contact, String entityA, String entityB) {
         if (entityA == "ball" && entityB == "lose_sensor") {
             Ball ball = (Ball) contact.getFixtureA().getBody().getUserData();
@@ -70,6 +93,7 @@ public class CollisionListener implements ContactListener {
         else if (entityA == "passive_bumper" && entityB == "ball")
             bumper = (PassiveBumper) contact.getFixtureA().getBody().getUserData();
         if (bumper != null) {
+            AssetLoader.zat_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.0f), 0f);
             bumper.score = bumper.SCORE;
             float amount = 0.05f;
             float duration = .1f;
@@ -89,6 +113,7 @@ public class CollisionListener implements ContactListener {
         else if (entityA == "active_bumper" && entityB == "ball")
             bumper = (ActiveBumper) contact.getFixtureA().getBody().getUserData();
         if (bumper != null) {
+            AssetLoader.zat_sound.play(BaseGame.soundVolume, MathUtils.random(1.0f, 1.2f), 0f);
             bumper.score = bumper.SCORE;
             float amount = 0.8f;
             float duration = .1f;
@@ -117,6 +142,7 @@ public class CollisionListener implements ContactListener {
             drop_target.drop_down();
         }
     }
+
 
     private void checkCollidesBashToy(Contact contact, String entityA, String entityB) {
         BashToy bash_toy = null;

@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Align;
 
+import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
@@ -45,7 +46,9 @@ public class BashToy extends BaseActor {
             Actions.scaleTo(1f + amount, 1f + amount, duration),
             Actions.scaleTo(1.0f, 1.0f, duration)
         ));
+        AssetLoader.rodney_sounds.random().play(BaseGame.soundVolume);
     }
+
 
     public void reset() {
 

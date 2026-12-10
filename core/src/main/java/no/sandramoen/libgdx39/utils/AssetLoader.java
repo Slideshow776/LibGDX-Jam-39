@@ -30,9 +30,23 @@ public class AssetLoader implements AssetErrorListener {
     public static String glowShader;
 
     public static Sound click_sound;
+    public static Sound self_destruct_sound;
+    public static Sound door_sound;
+    public static Sound dexgun_charge_sound;
+    public static Sound zat_sound;
+    public static Sound dial_fail_sound;
+    public static Array<Sound> shevron_sounds;
+    public static Array<Sound> button_sounds;
+    public static Array<Sound> dex_gun_sounds;
+    public static Array<Sound> teleport_sounds;
+    public static Sound iris_hit_sound;
+    public static Array<Sound> rodney_sounds;
+    public static Sound gate_open_sound;
 
     public static Array<Music> music;
-    public static Music beethoven_ode_to_joy_music;
+    public static Music ambient_loop;
+    public static Music level_music;
+    public static Music off_world_alarm;
 
     public static TiledMap level0;
 
@@ -71,10 +85,30 @@ public class AssetLoader implements AssetErrorListener {
         no.sandramoen.libgdx39.utils.BaseGame.assetManager.load("images/included/packed/images.pack.atlas", TextureAtlas.class);
 
         // music
-        BaseGame.assetManager.load("audio/music/Ludwig_van_Beethoven_-_Ode_to_Joy_Choral_-_9th_Symphony_(mp3.pm).mp3", Music.class);
+        BaseGame.assetManager.load("audio/music/wormhole_loop.wav", Music.class);
+        BaseGame.assetManager.load("audio/music/Joel_Goldsmith_-_Main_Theme_Stargate_Atlantis_2005_(mp3.pm).wav", Music.class);
+        BaseGame.assetManager.load("audio/sounds/sga_offworld-alarm.wav", Music.class);
 
         // sounds
         BaseGame.assetManager.load("audio/sounds/click.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/sga_midway_selfdestruct_old.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/atlantis_door_chime.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/dexgun_engage.mp3", Sound.class);
+        for (int i = 1; i <= 7; i++)
+            BaseGame.assetManager.load("audio/sounds/chevron/chev_usual_" + i + ".wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/ancient_button1.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/ancient_button2.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/dexgun1.mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/dexgun2.mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/zat_shot2.mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/dial_fail.mp3", Sound.class);
+        for (int i = 1; i <= 8; i++)
+            BaseGame.assetManager.load("audio/sounds/teleport/teleport_" + i + ".mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/iris_hit_atlantis.mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/best_friend.mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/generator.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/using-power-using-power-using-power.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/gate_open_atlantis.mp3", Sound.class);
 
         // i18n
 
@@ -103,11 +137,37 @@ public class AssetLoader implements AssetErrorListener {
 
         // music
         music = new Array<Music>();
-        beethoven_ode_to_joy_music = BaseGame.assetManager.get("audio/music/Ludwig_van_Beethoven_-_Ode_to_Joy_Choral_-_9th_Symphony_(mp3.pm).mp3", Music.class);
-        music.add(beethoven_ode_to_joy_music);
+        ambient_loop = BaseGame.assetManager.get("audio/music/wormhole_loop.wav", Music.class);
+        level_music = BaseGame.assetManager.get("audio/music/Joel_Goldsmith_-_Main_Theme_Stargate_Atlantis_2005_(mp3.pm).wav", Music.class);
+        off_world_alarm = BaseGame.assetManager.get("audio/sounds/sga_offworld-alarm.wav", Music.class);
+        music.add(level_music);
+        music.add(ambient_loop);
 
         // sounds
+        self_destruct_sound = BaseGame.assetManager.get("audio/sounds/sga_midway_selfdestruct_old.wav", Sound.class);
         click_sound = BaseGame.assetManager.get("audio/sounds/click.wav", Sound.class);
+        door_sound = BaseGame.assetManager.get("audio/sounds/atlantis_door_chime.wav", Sound.class);
+        dexgun_charge_sound = BaseGame.assetManager.get("audio/sounds/dexgun_engage.mp3", Sound.class);
+        shevron_sounds = new Array<Sound>();
+        for (int i = 1; i <= 7; i++)
+            shevron_sounds.add(BaseGame.assetManager.get("audio/sounds/chevron/chev_usual_" + i + ".wav", Sound.class));
+        button_sounds = new Array<Sound>();
+        button_sounds.add(BaseGame.assetManager.get("audio/sounds/ancient_button1.wav", Sound.class));
+        button_sounds.add(BaseGame.assetManager.get("audio/sounds/ancient_button2.wav", Sound.class));
+        dex_gun_sounds = new Array<Sound>();
+        dex_gun_sounds.add(BaseGame.assetManager.get("audio/sounds/dexgun1.mp3", Sound.class));
+        dex_gun_sounds.add(BaseGame.assetManager.get("audio/sounds/dexgun2.mp3", Sound.class));
+        zat_sound = BaseGame.assetManager.get("audio/sounds/zat_shot2.mp3", Sound.class);
+        dial_fail_sound = BaseGame.assetManager.get("audio/sounds/dial_fail.mp3", Sound.class);
+        teleport_sounds = new Array<Sound>();
+        for (int i = 1; i <= 8; i++)
+            teleport_sounds.add(BaseGame.assetManager.get("audio/sounds/teleport/teleport_" + i + ".mp3", Sound.class));
+        iris_hit_sound = BaseGame.assetManager.get("audio/sounds/iris_hit_atlantis.mp3", Sound.class);
+        rodney_sounds = new Array<Sound>();
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/best_friend.mp3", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/generator.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/using-power-using-power-using-power.wav", Sound.class));
+        gate_open_sound = BaseGame.assetManager.get("audio/sounds/gate_open_atlantis.mp3", Sound.class);
 
         // i18n
 
