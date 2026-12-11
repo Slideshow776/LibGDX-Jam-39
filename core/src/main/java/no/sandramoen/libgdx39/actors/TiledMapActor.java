@@ -19,6 +19,8 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import no.sandramoen.libgdx39.screens.gameplay.LevelScreen;
+import no.sandramoen.libgdx39.utils.AssetLoader;
 import no.sandramoen.libgdx39.utils.BaseActor;
 import no.sandramoen.libgdx39.utils.BaseGame;
 
@@ -29,6 +31,7 @@ public class TiledMapActor extends Actor {
 
     private static TiledMap tiledMap;
     private OrthoCachedTiledMapRenderer tiledMapRenderer;
+    public int currentLevel = 0;
 
     public TiledMapActor(TiledMap tiledMap, Stage stage) {
         TiledMapActor.tiledMap = tiledMap;
@@ -151,5 +154,17 @@ public class TiledMapActor extends Actor {
         System.out.println("center of map: (" + mapWidth / 2 + ", " + mapHeight / 2 + ")");
         System.out.println("center of screen: (" + Gdx.graphics.getWidth() / 2 + ", " + Gdx.graphics.getHeight() / 2 + ")");
         return new Vector2(mapWidth / 2, mapHeight / 2);
+    }
+
+    public void changeMap(int mapIndex){
+        currentLevel = mapIndex;
+        switch (mapIndex % 3){
+            case 0: tiledMap = AssetLoader.level0; break;
+            case 1: tiledMap = AssetLoader.level1; break;
+            case 2:
+            default:
+                tiledMap = AssetLoader.level2; break;
+        }
+        tiledMapRenderer = new OrthoCachedTiledMapRenderer(tiledMap, BaseGame.UNIT_SCALE);
     }
 }

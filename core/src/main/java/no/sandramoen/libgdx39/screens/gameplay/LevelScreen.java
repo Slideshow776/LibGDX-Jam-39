@@ -167,7 +167,7 @@ public class LevelScreen extends BaseScreen {
         score_label.setText(""+score);
 
         // slap label
-        if (slap_level == 0 && !is_flippers_disabled) {
+        if (slap_level == 0 && !is_win && !is_game_over &&  !is_flippers_disabled) {
             slap_stack.addAction(Actions.alpha(0f, 0.25f));
         } else if (slap_level > TILT_LEVEL && !is_tilted) {
             slap_label.setText("{CROWD=25;3}[#833c27]TILT!!!{ENDCROWD}");
@@ -194,6 +194,10 @@ public class LevelScreen extends BaseScreen {
     public boolean keyDown(int keycode) {
         if (keycode == Keys.ESCAPE || (UIUtils.shift() && keycode == Keys.Q)) {
             Gdx.app.exit();
+        } else if(is_game_over){
+            tilemap.changeMap(0);
+            dispose();
+            BaseGame.setActiveScreen(new LevelScreen());
         } else if (UIUtils.shift() && keycode == Keys.R) {
             dispose();
             BaseGame.setActiveScreen(new LevelScreen());
@@ -243,7 +247,6 @@ public class LevelScreen extends BaseScreen {
                 Actions.delay(0.5f),
                 Actions.run(() -> slap_level--)
             ));
-
         }
 
         return super.keyDown(keycode);
@@ -341,6 +344,7 @@ public class LevelScreen extends BaseScreen {
         is_flippers_disabled = false;
         is_tilted = false;
         is_game_over = false;
+        is_win = false;
         AssetLoader.iris_hit_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
         mainStage.addAction(Actions.sequence(
             Actions.delay(0.5f),
@@ -374,7 +378,7 @@ public class LevelScreen extends BaseScreen {
 
 
     private void _game_over() {
-        if (is_game_over)
+        if (is_win || is_game_over)
             return;
         is_game_over = true;
 
@@ -383,7 +387,7 @@ public class LevelScreen extends BaseScreen {
         slap_stack.getColor().a = 0;
         slap_stack.addAction(Actions.alpha(1f, 2f));
 
-        slap_label.setText("{SICK}[#766047]GAME OVER![]{ENDSICK}");
+        slap_label.restart("{SICK}[#766047]GAME OVER![]{ENDSICK}");
 
         /*mainStage.addAction(Actions.sequence(
             Actions.delay(0.5f),
@@ -397,6 +401,17 @@ public class LevelScreen extends BaseScreen {
 
         is_win = true;
         System.out.println("A winner is you!");
+        slap_stack.clearActions();
+        slap_label.setText("{FAST}{THROB}[#5a7598]Stargate[#f5f9ff] " + (tilemap.currentLevel + 1) + " Active!{ENDTHROB}");
+        slap_stack.addAction(Actions.sequence(Actions.alpha(1f, 0.3f), Actions.delay(3f), Actions.run(() -> {
+            tilemap.currentLevel++;
+            tilemap.changeMap(tilemap.currentLevel);
+            for (DropTarget drop_target : drop_targets)
+                drop_target.reset();
+            for (BashToy bash_toy : bash_toys)
+                bash_toy.reset();
+            is_win = false;
+        }), Actions.alpha(0f, 0.3f)));
         AssetLoader.gate_open_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
     }
 

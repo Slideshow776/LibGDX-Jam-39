@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="9" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="9" nextobjectid="134">
+ <tileset firstgid="1" name="Assets" tilewidth="32" tileheight="32" tilecount="64" columns="8">
+  <image source="assets.png" width="256" height="256"/>
+  <tile id="0">
+   <properties>
+    <property name="name" value="left_flipper"/>
+   </properties>
+  </tile>
+  <tile id="1">
+   <properties>
+    <property name="name" value="right_flipper"/>
+   </properties>
+  </tile>
+  <tile id="2">
+   <properties>
+    <property name="name" value="passive_bumper"/>
+   </properties>
+  </tile>
+  <tile id="3">
+   <properties>
+    <property name="name" value="active_bumper"/>
+   </properties>
+  </tile>
+  <tile id="8">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </tile>
+  <tile id="9">
+   <properties>
+    <property name="name" value="drop_target"/>
+   </properties>
+  </tile>
+  <tile id="10">
+   <properties>
+    <property name="name" value="bash_toy"/>
+   </properties>
+  </tile>
+ </tileset>
+ <tileset firstgid="65" name="Tileset" tilewidth="16" tileheight="16" tilecount="36" columns="4">
+  <image source="tileset.png" width="64" height="144"/>
+ </tileset>
+ <layer id="7" name="Tile Layer 1" width="9" height="10">
+  <data encoding="base64">
+   AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  </data>
+ </layer>
+ <objectgroup id="2" name="actors">
+  <object id="22" gid="9" x="-7" y="160" width="16" height="160">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="25" gid="9" x="135.667" y="160" width="16" height="159.667">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="36" gid="9" x="0" y="9" width="144" height="16">
+   <properties>
+    <property name="name" value="wall"/>
+   </properties>
+  </object>
+  <object id="49" gid="9" x="0" y="206" width="144" height="53">
+   <properties>
+    <property name="name" value="lose_sensor"/>
+   </properties>
+  </object>
+  <object id="54" gid="1" x="42" y="139" width="14" height="4"/>
+  <object id="56" gid="2" x="75" y="139" width="14" height="4"/>
+  <object id="63" x="132" y="151">
+   <polygon points="0,0 0,-132 -1,-132 -1,-1.056 -1,0"/>
+  </object>
+  <object id="64" x="131" y="151">
+   <polygon points="0,0 5,0 5,2 5,4 -3,4 -3,0"/>
+  </object>
+  <object id="76" gid="3" x="67" y="49" width="10" height="10"/>
+  <object id="86" gid="4" x="29" y="66" width="5" height="5"/>
+  <object id="87" gid="4" x="102" y="66" width="4" height="5"/>
+  <object id="92" gid="9" x="132" y="151" width="4" height="55">
+   <properties>
+    <property name="name" value="plunger"/>
+   </properties>
+  </object>
+  <object id="95" gid="10" x="70" y="29" width="4.89074" height="7"/>
+  <object id="97" gid="11" x="70" y="85" width="3" height="11"/>
+  <object id="111" gid="9" x="72" y="212" width="1" height="231">
+   <properties>
+    <property name="name" value="no"/>
+   </properties>
+  </object>
+  <object id="112" x="118" y="112">
+   <polygon points="0,0 13,-16 13,13"/>
+  </object>
+  <object id="115" x="90" y="134">
+   <polygon points="0,0 24,-16 34,-6 2,4"/>
+  </object>
+  <object id="116" x="22" y="112">
+   <polygon points="0,0 -13,-16 -13,12"/>
+  </object>
+  <object id="118" x="55" y="134">
+   <polygon points="0,0 -29,-17 -39,-7 -4,5"/>
+  </object>
+  <object id="119" x="131" y="134">
+   <polygon points="0,0 -51,16 -51,19 0,19"/>
+  </object>
+  <object id="120" x="65" y="153">
+   <polygon points="0,0 -56,0 -56,-19 0,-3"/>
+  </object>
+  <object id="122" x="13" y="9">
+   <polygon points="0,0 -4,4 -4,0"/>
+  </object>
+  <object id="123" x="131" y="9">
+   <polygon points="0,0 5,4 5,0"/>
+  </object>
+  <object id="127" x="131" y="96">
+   <polygon points="0,0 -3.75,-16 -10,-20 0,-32"/>
+  </object>
+  <object id="129" x="12.75" y="80">
+   <polygon points="0,0 -3.75,16 -3.75,-16 6.25,-4"/>
+  </object>
+  <object id="130" gid="10" x="117" y="33" width="6.30495" height="4.94975" rotation="45"/>
+  <object id="131" gid="10" x="18" y="33" width="6.36396" height="4.94975" rotation="-45"/>
+ </objectgroup>
+</map>

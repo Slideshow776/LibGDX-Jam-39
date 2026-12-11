@@ -49,6 +49,8 @@ public class AssetLoader implements AssetErrorListener {
     public static Music off_world_alarm;
 
     public static TiledMap level0;
+    public static TiledMap level1;
+    public static TiledMap level2;
 
 
     static {
@@ -125,6 +127,8 @@ public class AssetLoader implements AssetErrorListener {
         // tiled maps
         BaseGame.assetManager.setLoader(TiledMap.class, new TmxMapLoader(new InternalFileHandleResolver()));
         BaseGame.assetManager.load("maps/level0.tmx", TiledMap.class);
+        BaseGame.assetManager.load("maps/level1.tmx", TiledMap.class);
+        BaseGame.assetManager.load("maps/level2.tmx", TiledMap.class);
 
         // other
         // BaseGame.assetManager.load(AssetDescriptor("other/jentenavn.csv", Text::class.java, TextLoader.TextParameter()))
@@ -190,5 +194,7 @@ public class AssetLoader implements AssetErrorListener {
 
         // tiled maps
         level0 = BaseGame.assetManager.get("maps/level0.tmx", TiledMap.class);
+        level1 = BaseGame.assetManager.get("maps/level1.tmx", TiledMap.class);
+        level2 = BaseGame.assetManager.get("maps/level2.tmx", TiledMap.class);
     }
 }
