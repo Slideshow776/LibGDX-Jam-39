@@ -383,7 +383,7 @@ public class LevelScreen extends BaseScreen {
         slap_stack.getColor().a = 0;
         slap_stack.addAction(Actions.alpha(1f, 2f));
 
-        slap_label.setText("[#766047]GAME OVER![]");
+        slap_label.setText("{SICK}[#766047]GAME OVER![]{ENDSICK}");
 
         /*mainStage.addAction(Actions.sequence(
             Actions.delay(0.5f),
