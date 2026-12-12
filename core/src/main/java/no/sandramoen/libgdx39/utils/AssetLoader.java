@@ -110,6 +110,10 @@ public class AssetLoader implements AssetErrorListener {
         BaseGame.assetManager.load("audio/sounds/rodney/best_friend.mp3", Sound.class);
         BaseGame.assetManager.load("audio/sounds/rodney/generator.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/rodney/using-power-using-power-using-power.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/airlock-is-opening.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/override-the-system.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/what-the-hell.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/what-the-hell-2.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/gate_open_atlantis.mp3", Sound.class);
 
         // i18n
@@ -171,6 +175,10 @@ public class AssetLoader implements AssetErrorListener {
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/best_friend.mp3", Sound.class));
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/generator.wav", Sound.class));
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/using-power-using-power-using-power.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/airlock-is-opening.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/override-the-system.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/what-the-hell.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/what-the-hell-2.wav", Sound.class));
         gate_open_sound = BaseGame.assetManager.get("audio/sounds/gate_open_atlantis.mp3", Sound.class);
 
         // i18n

@@ -68,6 +68,7 @@ public class LevelScreen extends BaseScreen {
     private int num_balls_left = 3;
     private Vector2 ball_starting_position;
     private float game_over_time_delay = 0f;
+    private final float GAME_OVER_TIME_TARGET = 2f;
 
     public LevelScreen() {
     }
@@ -198,7 +199,7 @@ public class LevelScreen extends BaseScreen {
     public boolean keyDown(int keycode) {
         if (keycode == Keys.ESCAPE || (UIUtils.shift() && keycode == Keys.Q)) {
             Gdx.app.exit();
-        } else if(is_game_over && game_over_time_delay >= 1f){
+        } else if(is_game_over && game_over_time_delay >= GAME_OVER_TIME_TARGET){
             tilemap.changeMap(0);
             overlay.addAction(Actions.sequence(
                 Actions.fadeIn(0.25f),
