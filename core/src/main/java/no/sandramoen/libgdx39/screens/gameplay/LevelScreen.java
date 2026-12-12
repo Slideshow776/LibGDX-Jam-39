@@ -258,7 +258,9 @@ public class LevelScreen extends BaseScreen {
                     _reset_camera_position();
                 }),
                 Actions.delay(0.5f),
-                Actions.run(() -> slap_level--)
+                Actions.run(() -> slap_level--),
+                Actions.delay(2f),
+                Actions.run(() -> slap_level = 0)
             ));
         }
 
@@ -359,6 +361,8 @@ public class LevelScreen extends BaseScreen {
         is_game_over = false;
         is_win = false;
         AssetLoader.iris_hit_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
+        slap_stack.getColor().a = 0;
+        slap_stack.clearActions();
         mainStage.addAction(Actions.sequence(
             Actions.delay(0.5f),
             Actions.run(() -> AssetLoader.teleport_sounds.random().play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f))
