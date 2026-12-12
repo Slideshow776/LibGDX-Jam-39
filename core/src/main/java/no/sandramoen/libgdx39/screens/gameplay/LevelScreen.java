@@ -67,6 +67,7 @@ public class LevelScreen extends BaseScreen {
     private final int TILT_LEVEL = 5;
     private int num_balls_left = 3;
     private Vector2 ball_starting_position;
+    private float game_over_time_delay = 0f;
 
     public LevelScreen() {
     }
@@ -133,6 +134,9 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public void update(float delta) {
+        if (is_game_over)
+            game_over_time_delay += delta;
+
         if (ball.is_lost) {
             if (num_balls_left > 0)
                 _reset();
@@ -194,13 +198,23 @@ public class LevelScreen extends BaseScreen {
     public boolean keyDown(int keycode) {
         if (keycode == Keys.ESCAPE || (UIUtils.shift() && keycode == Keys.Q)) {
             Gdx.app.exit();
-        } else if(is_game_over){
+        } else if(is_game_over && game_over_time_delay >= 1f){
             tilemap.changeMap(0);
-            dispose();
-            BaseGame.setActiveScreen(new LevelScreen());
+            overlay.addAction(Actions.sequence(
+                Actions.fadeIn(0.25f),
+                Actions.run(() -> {
+                    dispose();
+                    BaseGame.setActiveScreen(new LevelScreen());
+                })
+            ));
         } else if (UIUtils.shift() && keycode == Keys.R) {
-            dispose();
-            BaseGame.setActiveScreen(new LevelScreen());
+            overlay.addAction(Actions.sequence(
+                Actions.fadeIn(0.25f),
+                Actions.run(() -> {
+                    dispose();
+                    BaseGame.setActiveScreen(new LevelScreen());
+                })
+            ));
         } else if (keycode == Keys.F1) {
             toggleWorldDebug();
             System.out.println("toggleWorldDebug()");
@@ -381,6 +395,7 @@ public class LevelScreen extends BaseScreen {
         if (is_win || is_game_over)
             return;
         is_game_over = true;
+        game_over_time_delay = 0f;
 
         AssetLoader.iris_hit_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
         AssetLoader.dial_fail_sound.play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
@@ -388,12 +403,8 @@ public class LevelScreen extends BaseScreen {
         slap_stack.addAction(Actions.alpha(1f, 2f));
 
         slap_label.restart("{SICK}[#766047]GAME OVER![]{ENDSICK}");
-
-        /*mainStage.addAction(Actions.sequence(
-            Actions.delay(0.5f),
-            Actions.run(() -> BaseGame.setActiveScreen(new LevelScreen()))
-        ));*/
     }
+
 
     private void _set_win() {
         if (is_win)
@@ -405,7 +416,12 @@ public class LevelScreen extends BaseScreen {
         slap_label.setText("{FAST}{THROB}[#5a7598]Stargate[#f5f9ff] " + (tilemap.currentLevel + 1) + " Active!{ENDTHROB}");
         slap_stack.addAction(Actions.sequence(Actions.alpha(1f, 0.3f), Actions.delay(3f), Actions.run(() -> {
             tilemap.currentLevel++;
-            tilemap.changeMap(tilemap.currentLevel);
+            overlay.addAction(Actions.sequence(
+                Actions.fadeIn(0.25f),
+                Actions.run(() -> tilemap.changeMap(tilemap.currentLevel)),
+                Actions.fadeOut(0.25f)
+            ));
+
             for (DropTarget drop_target : drop_targets)
                 drop_target.reset();
             for (BashToy bash_toy : bash_toys)

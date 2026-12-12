@@ -61,7 +61,7 @@ public class CollisionListener implements ContactListener {
             ball = (Ball) contact.getFixtureB().getBody().getUserData();
 
         if (ball != null) {
-            AssetLoader.button_sounds.random().play(BaseGame.soundVolume * 0.5f, MathUtils.random(0.8f, 1.2f), 0f);
+            AssetLoader.button_sounds.random().play(BaseGame.soundVolume * 1.0f, MathUtils.random(0.8f, 1.2f), 0f);
 
             ParticleActor effect = new ParticleActor("effects/effect_burst.p");
             effect.setScale(0.0015f);
