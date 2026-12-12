@@ -82,6 +82,7 @@ public class LevelScreen extends BaseScreen {
         GameUtils.playLoopingMusic(AssetLoader.ambient_loop, BaseGame.musicVolume * 0.5f);
         GameUtils.playLoopingMusic(AssetLoader.level_music, BaseGame.musicVolume);
         AssetLoader.teleport_sounds.random().play(BaseGame.soundVolume, MathUtils.random(0.8f, 1.2f), 0f);
+        mainStage.addAction(Actions.sequence(Actions.delay(1f), Actions.run(() -> AssetLoader.john_sheppard_atlantis_secrets_sound.play(BaseGame.soundVolume))));
 
         // background
         overlay = new Background("whitePixel", uiStage);
@@ -111,14 +112,11 @@ public class LevelScreen extends BaseScreen {
         ball_starting_position = new Vector2(BaseGame.WORLD_WIDTH - 0.7f, 4.25f);
         ball = new Ball(ball_starting_position.x, ball_starting_position.y, mainStage, world);
 
-
-
         polygon_obstacles = new Array<>();
         ArrayList<PolygonMapObject> mapPolyList = tilemap.getPolygonList();
         for (PolygonMapObject pmo: mapPolyList) {
             polygon_obstacles.add(new PolygonObstacle(mainStage, pmo, world));
         }
-
 
         Background vignette = new Background("720_circle_inverted", mainStage);
         float size = 11f;

@@ -42,6 +42,7 @@ public class AssetLoader implements AssetErrorListener {
     public static Sound iris_hit_sound;
     public static Array<Sound> rodney_sounds;
     public static Sound gate_open_sound;
+    public static Sound john_sheppard_atlantis_secrets_sound;
 
     public static Array<Music> music;
     public static Music ambient_loop;
@@ -114,7 +115,11 @@ public class AssetLoader implements AssetErrorListener {
         BaseGame.assetManager.load("audio/sounds/rodney/override-the-system.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/rodney/what-the-hell.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/rodney/what-the-hell-2.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/6-7.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/coming-in-hot.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/nice-work-rodney.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/gate_open_atlantis.mp3", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/john sheppard/here-to-unlock-the-secrets.mp3", Sound.class);
 
         // i18n
 
@@ -179,7 +184,11 @@ public class AssetLoader implements AssetErrorListener {
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/override-the-system.wav", Sound.class));
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/what-the-hell.wav", Sound.class));
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/what-the-hell-2.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/6-7.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/coming-in-hot.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/nice-work-rodney.wav", Sound.class));
         gate_open_sound = BaseGame.assetManager.get("audio/sounds/gate_open_atlantis.mp3", Sound.class);
+        john_sheppard_atlantis_secrets_sound = BaseGame.assetManager.get("audio/sounds/john sheppard/here-to-unlock-the-secrets.mp3", Sound.class);
 
         // i18n
 
