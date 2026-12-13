@@ -88,7 +88,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
             update(delta * dtModifier);
         }
 
-        ScreenUtils.clear(0.0902f, 0.0314f, 0.1725f, 1f);
+        ScreenUtils.clear(0.2431f, 0.2157f, 0.5216f, 1.0f);
 
         mainStage.getViewport().apply();
         mainStage.draw();
