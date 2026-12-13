@@ -414,7 +414,7 @@ public class LevelScreen extends BaseScreen {
             return;
 
         is_win = true;
-        System.out.println("A winner is you!");
+        num_balls_left = 3;
         slap_stack.clearActions();
         slap_label.setText("{FAST}{THROB}[#5a7598]Stargate[#f5f9ff] " + (tilemap.currentLevel + 1) + " Active!{ENDTHROB}");
         slap_stack.addAction(Actions.sequence(Actions.alpha(1f, 0.3f), Actions.delay(3f), Actions.run(() -> {

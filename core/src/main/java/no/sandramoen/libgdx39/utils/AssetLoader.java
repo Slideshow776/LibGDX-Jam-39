@@ -118,6 +118,17 @@ public class AssetLoader implements AssetErrorListener {
         BaseGame.assetManager.load("audio/sounds/rodney/6-7.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/rodney/coming-in-hot.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/rodney/nice-work-rodney.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/about-to-explode.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/against-a-wraith.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/attracts-shuts-in.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/downside.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/familiarize-controls.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/loose-radio-contact.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/mouse-trap.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/shut-up.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/staying-right-here.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/what-the-hell-3.wav", Sound.class);
+        BaseGame.assetManager.load("audio/sounds/rodney/you-shot-me.wav", Sound.class);
         BaseGame.assetManager.load("audio/sounds/gate_open_atlantis.mp3", Sound.class);
         BaseGame.assetManager.load("audio/sounds/john sheppard/here-to-unlock-the-secrets.mp3", Sound.class);
 
@@ -187,6 +198,17 @@ public class AssetLoader implements AssetErrorListener {
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/6-7.wav", Sound.class));
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/coming-in-hot.wav", Sound.class));
         rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/nice-work-rodney.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/about-to-explode.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/against-a-wraith.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/attracts-shuts-in.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/downside.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/familiarize-controls.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/loose-radio-contact.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/mouse-trap.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/shut-up.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/staying-right-here.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/what-the-hell-3.wav", Sound.class));
+        rodney_sounds.add(BaseGame.assetManager.get("audio/sounds/rodney/you-shot-me.wav", Sound.class));
         gate_open_sound = BaseGame.assetManager.get("audio/sounds/gate_open_atlantis.mp3", Sound.class);
         john_sheppard_atlantis_secrets_sound = BaseGame.assetManager.get("audio/sounds/john sheppard/here-to-unlock-the-secrets.mp3", Sound.class);
 
