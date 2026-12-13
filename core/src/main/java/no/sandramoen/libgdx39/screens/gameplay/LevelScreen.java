@@ -76,6 +76,9 @@ public class LevelScreen extends BaseScreen {
 
     @Override
     public void initialize() {
+        Gdx.input.setCatchKey(Keys.SPACE, true);
+        Gdx.input.setCatchKey(Keys.DOWN, true);
+
         tilemap = new TiledMapActor(AssetLoader.level0, mainStage);
 
         // audio

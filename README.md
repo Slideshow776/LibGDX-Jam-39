@@ -9,6 +9,10 @@ A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://git
 
 This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
 
+sounds from here => https://github.com/RafaelDeJongh/cap_resources/tree/master.
+
+$gradlew teavm:gdx_teavm_web_wasm_release_build
+
 ## Palette
 [Gated Palette](https://lospec.com/palette-list/gated) by JamesTDG
 
