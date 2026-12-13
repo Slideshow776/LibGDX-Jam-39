@@ -11,7 +11,7 @@ import no.sandramoen.libgdx39.actors.particles.ParticleActor;
 import no.sandramoen.libgdx39.actors.pinball.Ball;
 import no.sandramoen.libgdx39.actors.pinball.BashToy;
 import no.sandramoen.libgdx39.actors.pinball.bumpers.ActiveBumper;
-import no.sandramoen.libgdx39.actors.pinball.bumpers.DropTarget;
+import no.sandramoen.libgdx39.actors.pinball.DropTarget;
 import no.sandramoen.libgdx39.actors.pinball.bumpers.PassiveBumper;
 
 public class CollisionListener implements ContactListener {

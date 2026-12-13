@@ -25,7 +25,7 @@ import no.sandramoen.libgdx39.actors.pinball.BashToy;
 import no.sandramoen.libgdx39.actors.pinball.LoseSensor;
 import no.sandramoen.libgdx39.actors.pinball.Plunger;
 import no.sandramoen.libgdx39.actors.pinball.bumpers.ActiveBumper;
-import no.sandramoen.libgdx39.actors.pinball.bumpers.DropTarget;
+import no.sandramoen.libgdx39.actors.pinball.DropTarget;
 import no.sandramoen.libgdx39.actors.pinball.bumpers.PassiveBumper;
 import no.sandramoen.libgdx39.actors.pinball.flippers.LeftFlipper;
 import no.sandramoen.libgdx39.actors.pinball.flippers.RightFlipper;
