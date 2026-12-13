@@ -1,4 +1,4 @@
-package no.sandramoen.libgdx39.actors.pinball.bumpers;
+package no.sandramoen.libgdx39.actors.pinball;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;

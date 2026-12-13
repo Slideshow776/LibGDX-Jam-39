@@ -46,6 +46,7 @@ gdxTeaVM {
       enabled.set(true)
       autoBuild.set(true)
       autoReload.set(true)
+      obfuscated.set(false)
       optimization.set(OptimizationLevel.NONE)
     }
   }
