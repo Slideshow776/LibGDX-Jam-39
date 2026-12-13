@@ -202,7 +202,6 @@ public class LevelScreen extends BaseScreen {
             overlay.addAction(Actions.sequence(
                 Actions.fadeIn(0.25f),
                 Actions.run(() -> {
-                    dispose();
                     BaseGame.setActiveScreen(new LevelScreen());
                 })
             ));
@@ -210,7 +209,6 @@ public class LevelScreen extends BaseScreen {
             overlay.addAction(Actions.sequence(
                 Actions.fadeIn(0.25f),
                 Actions.run(() -> {
-                    dispose();
                     BaseGame.setActiveScreen(new LevelScreen());
                 })
             ));
